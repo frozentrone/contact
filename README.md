@@ -1,16 +1,16 @@
-# Contact Caller PWA v1.4.4
+# Contact Caller PWA v1.4.5
 
-## Google sign-in repair and diagnostics
-- Google OAuth initialisation is no longer blocked by a missing Picker API key
-- OAuth uses the Client ID; the API key is checked only when opening Google Picker
-- Added Google Identity Services `error_callback`
-- Displays popup and OAuth errors visibly
-- Shows the active origin, abbreviated OAuth Client ID, API-key state and Google-library state
-- Added Retry Google initialisation
-- `config.js` and `version.json` bypass the service-worker cache and use network `no-store`
-- Sign-in button is disabled only while loading or while a sign-in request is active
-
-Google documents that popup failures are reported through `error_callback`. The visible diagnostics will distinguish popup failure, popup closure, OAuth denial, missing client ID, library loading failure and missing Picker key.
+## Google initialisation race fix
+- OAuth initialises as soon as Google Identity Services is available
+- Google Picker initialises independently when `gapi` is available
+- Explicit script onload/onerror events replace the requirement that both libraries be ready together
+- Automatic retry occurs when either Google script completes loading
+- Sign-in no longer waits for Picker
+- Opening Picker initialises Picker on demand if necessary
+- Critical Sign in and Retry handlers are bound before optional app initialisation
+- Global error and unhandled-promise diagnostics are shown in the Google diagnostics panel
+- Static and runtime version labels are corrected to v1.4.5
+- `config.js` and `version.json` remain outside service-worker caching
 
 ## Deployment
-Do not overwrite a working `config.js` with the placeholder file. Either retain the deployed working `config.js`, or place the restricted browser API key into this package before upload. Replace the remaining application files. Cache and assets are versioned `1.4.4`.
+Retain the working deployed `config.js`, or place the restricted API key in the package before upload. Replace the remaining application files. Cache and assets are versioned `1.4.5`.
