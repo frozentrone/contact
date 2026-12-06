@@ -1,20 +1,18 @@
-# Contact Caller PWA v1.6.0
+# Contact Caller PWA v1.6.1
 
-## Local-first session protection
-- IndexedDB stores the selected spreadsheet, worksheet, contact list, current contact, search, Pending-only state and timestamps
-- Resume previous session restores the exact active contact and filters without waiting for Google
-- Remarks and outcomes are committed locally before Google writes
-- Failed or unavailable Google writes enter a durable sync queue
-- Contact row updates and `PWA_Call_Log` entries are queued separately
-- Sync retries when the device comes online, after Google authorisation, or through Sync now
-- Local status shows local-save time, pending-sync count and last Google sync
-- Clear local session removes the cached session and queued changes
+## Correct Google reconnection model
+- Removed the unsupported automatic token request on app start
+- Local sessions restore immediately without blocking on Google
+- Restored sessions show a compact Reconnect Google and sync strip
+- The strip displays the number of locally queued changes
+- Google authorisation now starts only from a user tap
+- Existing Google consent may make reconnection shorter, but the app does not claim a persistent browser token
+- Queued changes synchronise immediately after reconnection
+- The strip disappears after successful connection and synchronisation
+- Google access tokens remain memory-only and are not stored in IndexedDB or localStorage
 
-## Google authorisation
-- The app first attempts a non-forced token request using `prompt: ''`
-- It no longer forces account selection and consent on every reopen
-- If Google requires interaction, cached contacts remain usable and the header shows Reconnect Google to sync
-- Google access tokens are not stored in IndexedDB or localStorage
+## Local protection retained
+IndexedDB resume, local-first remarks and outcomes, durable contact-row and call-log queues, online retry, Sync now, Clear local session and exact contact/filter restoration remain included.
 
 ## Deployment
-Retain the working deployed `config.js`, or place the restricted API key in the package before upload. Replace the remaining application files. Cache, static label, runtime label and assets are versioned `1.6.0`.
+Retain the working deployed `config.js`, or place the restricted API key in the package before upload. Replace the remaining application files. Cache, static label, runtime label and assets are versioned `1.6.1`.
