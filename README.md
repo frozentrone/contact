@@ -1,20 +1,20 @@
-# Contact Caller PWA v1.5.1
+# Contact Caller PWA v1.6.0
 
-## Remark save control
-- Save is positioned inside the lower-right corner of the remark box
-- The remark field reserves bottom and right padding so text does not sit behind Save
-- Saving status appears inside the lower-left of the same box
-- Existing explicit and automatic remark-saving behaviour is retained
+## Local-first session protection
+- IndexedDB stores the selected spreadsheet, worksheet, contact list, current contact, search, Pending-only state and timestamps
+- Resume previous session restores the exact active contact and filters without waiting for Google
+- Remarks and outcomes are committed locally before Google writes
+- Failed or unavailable Google writes enter a durable sync queue
+- Contact row updates and `PWA_Call_Log` entries are queued separately
+- Sync retries when the device comes online, after Google authorisation, or through Sync now
+- Local status shows local-save time, pending-sync count and last Google sync
+- Clear local session removes the cached session and queued changes
 
-## Android Back guard
-- Replaced the incomplete inherited Back implementation with a complete two-entry History API guard
-- App start creates a base state and a guard state
-- Back closes an open dialog, detailed history, or phone editor first
-- Otherwise Back shows Exit Contact Caller rather than immediately leaving
-- Stay closes the prompt and keeps the guard active
-- Exit saves a changed remark, then releases both app history entries
-- Save failure offers Stay or Exit anyway
-- Duplicate exit prompts and repeated save operations are blocked
+## Google authorisation
+- The app first attempts a non-forced token request using `prompt: ''`
+- It no longer forces account selection and consent on every reopen
+- If Google requires interaction, cached contacts remain usable and the header shows Reconnect Google to sync
+- Google access tokens are not stored in IndexedDB or localStorage
 
 ## Deployment
-Retain the working deployed `config.js`, or place the restricted API key in the package before upload. Replace the remaining application files. Cache, static label, runtime label and assets are versioned `1.5.1`.
+Retain the working deployed `config.js`, or place the restricted API key in the package before upload. Replace the remaining application files. Cache, static label, runtime label and assets are versioned `1.6.0`.
