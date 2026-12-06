@@ -1,30 +1,31 @@
-# Contact Caller PWA v1.3.1
+# Contact Caller PWA v1.3.2
 
-Complete replacement PWA with a compact, contact-first screen.
+Complete replacement PWA.
 
-## v1.3.1 changes
-- Removed “One contact at a time” from the header
-- Reduced header and menu-button height
-- Reduced contact header, avatar and card spacing
-- Put Call, WhatsApp and SMS in a compact single row
-- Uses a compact fourth Map action only when an address is available
-- Put Success, Failed, No answer and Later in one compact row
-- Reduced action and outcome icon sizes
-- Reduced phone panel and Edit button size
-- Reduced remark field to one compact visible row
-- Slimmed latest-status panel and bottom navigation
-- Retained the fixed `100dvh` app shell, pointer swipe lock and transform recovery
+## v1.3.2
+- Strong release-specific CSS rules force compact action and outcome controls
+- Call, WhatsApp and SMS remain in one row on narrow screens
+- Success, Failed, No answer and Later remain in one row on narrow screens
+- Communication and outcome controls are 38px high
+- Phone panel, Edit, remark, latest status and bottom navigation are more compact
+- CSS, JavaScript, configuration and manifest URLs use `?v=1.3.2` cache busting
+- New professionally generated Contact Caller logo, supplied as 192px and 512px PWA icons
+- Menu item: Refresh app
+- Menu item: Clear cache and reload
+- Clear cache unregisters service workers, deletes Cache Storage entries and reloads with a fresh query
 
 ## Configuration
-Insert the working restricted Google browser API key in `config.js`. The browser key is public by design and must remain website- and API-restricted. Never add a client secret.
+Insert the working restricted Google browser API key in `config.js`. Never add an OAuth client secret.
 
 ## Deploy
-Replace every file in the GitHub `contact` repository root. Cache and version are synchronised to `contact-caller-v1.3.1` and `1.3.1`.
+Replace every file in the GitHub `contact` repository root. The release uses cache `contact-caller-v1.3.2`.
+
+After deployment, use **Menu > Clear cache and reload** once if the app still displays a mixed older release.
 
 ## Verification
-1. Confirm the header contains only CONTACT CALLER, sync state and the menu button.
-2. Confirm ordinary contacts show communication actions, remark, four outcomes and latest status with less internal scrolling.
-3. Test on narrow Android screens and with long contact names.
-4. Repeatedly swipe quickly and confirm the card remains centred.
-5. Test Call, WhatsApp, SMS, outcomes and detailed history.
-6. Confirm installation and offline launch still work.
+1. Confirm Call, WhatsApp and SMS occupy one compact row.
+2. Confirm all four outcomes occupy one compact row.
+3. Confirm the new icon appears when installing the PWA.
+4. Test Refresh app.
+5. Test Clear cache and reload, then confirm the current release loads.
+6. Test Google sign-in, Picker, swipe stability, outcomes and detailed history.
