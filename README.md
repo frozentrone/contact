@@ -1,20 +1,21 @@
-# Contact Caller PWA v1.4.6
+# Contact Caller PWA v1.5.0
 
-## Larger controls
-- Communication buttons increased to 52px high
-- Communication icons increased to 24px and labels to 14px
-- Outcome buttons increased to 54px high
-- Outcome icons increased to 26px and labels to 13px
-- Save remark control enlarged
-- Bottom navigation increased to 52px high with larger, heavier labels
-- Added 14px minimum spacing after the navigation row, plus Android safe-area padding
+## Card layout
+- Removed swipe navigation and the swipe hint
+- Previous, Next pending, Next and Go to contact are the supported navigation methods
+- Removed swipe transforms and pointer gesture handlers
+- Removed vertical `space-evenly` distribution that created large blank areas
+- Tightened gaps between phone, communication actions, remark, outcomes and latest status
+- Increased the remark text box to 96px on normal screens and 72px on shorter screens
+- Communication and outcome controls are moderately compact while retaining readable icons and labels
 
 ## Worksheet selection
-- Load contacts moved to the lower part of the worksheet-selection panel
-- Load contacts is now full width
-- Added a larger load icon and 20px label
-- Added a worksheet label and short loading explanation
-- Successful Google sign-in diagnostics collapse automatically but remain available
+- Load contacts reduced to 48px high and 72% maximum panel width
+- Removed the oversized empty area above Load contacts
+- Added active spreadsheet and worksheet information in the menu
+- Added Change worksheet to the menu
+- Change worksheet saves a changed remark, reopens the current spreadsheet's worksheet list and preselects the active worksheet
+- The contact card remains hidden while choosing a replacement worksheet and returns after a successful load
 
 ## Deployment
-Retain the working deployed `config.js`, or place the restricted API key in the package before upload. Replace the remaining application files. Cache, static label, runtime label and assets are versioned `1.4.6`.
+Retain the working deployed `config.js`, or place the restricted API key in the package before upload. Replace the remaining application files. Cache, static label, runtime label and assets are versioned `1.5.0`.

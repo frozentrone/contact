@@ -47,3 +47,23 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
 #appPanel>nav{padding:8px 0 max(14px,calc(env(safe-area-inset-bottom) + 8px))!important;gap:8px!important}
 #appPanel>nav button{height:52px!important;min-height:52px!important;padding:9px 5px!important;font-size:16px!important;font-weight:800!important;border-radius:12px!important}
 .tabPanel{display:flex;flex-direction:column;min-height:390px}.tabPanel.hidden{display:none!important}.tabPanel h2{margin-bottom:20px}.tabLabel{display:block;color:var(--muted);font-size:13px;font-weight:700;margin-bottom:7px}.tabPanel select{min-height:58px;font-size:18px;padding:12px 14px}.tabHelp{color:var(--muted);font-size:13px;line-height:1.4;margin:14px 0 0}.loadAction{margin-top:auto;padding-top:34px}.loadContactsBtn{width:100%;min-height:64px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px;font-weight:850;border-radius:14px}.loadIcon{font-size:29px;line-height:1;font-weight:900}.authDiagnostics:not([open]){padding:8px 10px}.authDiagnostics:not([open]) summary{font-size:12px}@media(max-height:720px){#card .actions>a,#card .actions>button{height:48px!important;min-height:48px!important}#card .outcomes>button{height:50px!important;min-height:50px!important}#appPanel>nav button{height:48px!important;min-height:48px!important}.tabPanel{min-height:330px}.loadAction{padding-top:22px}}
+/* v1.5.0 compact card, no swipe interaction */
+.swipeHint{display:none!important}
+#card{touch-action:pan-y!important;will-change:auto!important;transform:none!important}
+#card .body{height:auto!important;display:block!important;align-content:normal!important;row-gap:0!important;padding:10px 12px!important}
+#card .phoneSummary{margin:0 0 8px!important;min-height:44px!important;padding:7px 9px!important}
+#card .actions{margin:6px 0 8px!important;gap:5px!important}
+#card .actions>a,#card .actions>button{height:46px!important;min-height:46px!important}
+#card .actions b{font-size:21px!important}
+#card .actions span{font-size:13px!important}
+#card .remarkHead{margin-top:4px!important}
+#card textarea#remark{height:96px!important;min-height:96px!important;padding:10px!important;resize:none!important}
+#card .outcomes{margin-top:8px!important;gap:5px!important}
+#card .outcomes>button{height:48px!important;min-height:48px!important}
+#card .outcomes b{font-size:22px!important}
+#card .outcomes span{font-size:12px!important}
+#card .historyPanel{margin-top:8px!important}
+#card .latest{padding:8px 10px!important}
+#card .historyToggle{padding:6px!important}
+.tabPanel{min-height:0!important;padding-bottom:18px!important}.tabPanel h2{margin-bottom:12px!important}.tabPanel select{min-height:52px!important}.tabHelp{margin:9px 0 0!important}.loadAction{margin-top:16px!important;padding-top:0!important;display:flex;justify-content:center}.loadContactsBtn{width:min(72%,360px)!important;min-height:48px!important;height:48px!important;gap:8px!important;font-size:16px!important;border-radius:12px!important}.loadIcon{font-size:20px!important}.sourceRow{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;padding:6px 0}.sourceRow span{color:var(--muted);font-size:12px}.sourceRow strong{text-align:right;overflow-wrap:anywhere;font-size:13px}.sourceSection .stack{margin-top:8px}
+@media(max-height:720px){#card textarea#remark{height:72px!important;min-height:72px!important}#card .actions>a,#card .actions>button{height:42px!important;min-height:42px!important}#card .outcomes>button{height:44px!important;min-height:44px!important}}
