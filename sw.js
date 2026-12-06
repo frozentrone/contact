@@ -1,5 +1,5 @@
-const CACHE='contact-caller-v1.4.2';
-const ASSETS=['./','index.html','styles.css?v=1.4.2','app.js?v=1.4.2','config.js?v=1.4.2','manifest.webmanifest?v=1.4.2','offline.html','icon-192.png','icon-512.png','version.json'];
+const CACHE='contact-caller-v1.4.3';
+const ASSETS=['./','index.html','styles.css?v=1.4.3','app.js?v=1.4.3','config.js?v=1.4.3','manifest.webmanifest?v=1.4.3','offline.html','icon-192.png','icon-512.png','version.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;e.respondWith(fetch(e.request).then(r=>{const x=r.clone();caches.open(CACHE).then(c=>c.put(e.request,x));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('offline.html'))))});
