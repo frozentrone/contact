@@ -1,61 +1,63 @@
-# Contact Caller PWA v1.0.1
+# Contact Caller PWA v1.1.0
 
-Mobile-first contact cards backed by Google Sheets, with swipe navigation, click-to-call, WhatsApp click-to-chat, remarks, outcomes, an append-only activity log, offline caching and a pending-write queue.
+Direct Google sign-in, Google Picker spreadsheet selection, worksheet selection, swipeable contact cards, calls, WhatsApp click-to-chat, remarks and append-only activity logging.
 
-## What is included
+## Configure before deployment
 
-- Flexible header detection for names, telephone numbers and remarks
-- Automatic creation of missing operational columns
-- Multiple telephone numbers per contact
-- `tel:` calling and `wa.me` messaging with editable templates
-- Swipe, Previous/Next, search and status filters
-- Dedicated `PWA_Call_Log` sheet
-- Offline-first app shell and cached contacts
-- Pending writes retained in local storage and retried when online
-- Demo records when no backend URL is configured
+Open `config.js` and replace:
 
-## Google Apps Script setup
-
-1. Open the target spreadsheet, then **Extensions > Apps Script**.
-2. Replace `Code.gs` with `Code.gs` from this package.
-3. In **Project Settings**, add Script Property `SPREADSHEET_ID` with the spreadsheet ID.
-4. Optionally add `CONTACT_SHEET` with the tab name. Without it, the first tab other than `PWA_Call_Log` is used.
-5. Deploy as a web app using a versioned deployment. Choose the access policy appropriate for your users and data.
-6. Copy the `/exec` URL.
-7. Host the PWA files over HTTPS. In the app, open **Settings**, paste the `/exec` URL, set the default country code, then save.
-
-## Hosting
-
-Upload the contents of this folder, excluding `Code.gs` and `appsscript.json` if preferred, to GitHub Pages, Cloudflare Pages or another HTTPS static host. All frontend paths are relative.
-
-For local testing in PowerShell:
-
-```powershell
-cd .\contact-caller-pwa-v1.0.1
-python -m http.server 8080
+```text
+PASTE_REPLACEMENT_API_KEY_HERE
 ```
 
-Open `http://localhost:8080`.
+with the replacement, website-restricted Google API key. Do not add a client secret.
 
-## Verification checklist
+The OAuth client ID, project number and production URL are already configured for:
 
-- [ ] App loads in demo mode before backend configuration
-- [ ] Manifest and 192/512 icons load
-- [ ] Service worker controls the page after reload
-- [ ] Swipe and Previous/Next change contacts
-- [ ] Call button opens the dialler
-- [ ] WhatsApp button shows an editable message and opens `wa.me`
-- [ ] Local numbers use the configured country code
-- [ ] Missing required columns are appended without altering existing values
-- [ ] A failed/no-answer call records date, outcome and remark
-- [ ] `PWA_Call_Log` is created and receives activity rows
-- [ ] Offline actions remain marked pending and sync after reconnection
+```text
+https://frozentrone.github.io/contact/
+```
 
-## Security note
+## Google Cloud requirements
 
-Customer names and telephone numbers are personal data. Do not deploy the Apps Script endpoint anonymously unless you have added a suitable authentication layer and accepted the exposure risk. The prototype deliberately keeps spreadsheet selection in Script Properties rather than in browser-controlled requests.
+- Google Sheets API enabled
+- Google Drive API enabled
+- Google Picker API enabled
+- OAuth Web client authorised for `https://frozentrone.github.io`
+- API key allowed for `https://frozentrone.github.io/*` and `https://docs.google.com/*`
+- API key restricted to Google Picker API and Google Drive API
+- `drive.file` scope configured
+- Testing account included as an OAuth test user
 
-## Release 1.0.1
+## Deploy
 
-- Flattened all PWA, icon, documentation and Apps Script reference files into one directory.
-- Updated manifest icon paths, service-worker cached paths, version metadata and cache name.
+Upload all files in this directory to the root of the `contact` GitHub repository, enable GitHub Pages from the `main` branch root, then open:
+
+```text
+https://frozentrone.github.io/contact/
+```
+
+## Test workflow
+
+1. Tap **Sign in with Google**.
+2. Select the configured test account and approve access.
+3. Tap **Choose Google Sheet**.
+4. Select a spreadsheet in Google Picker.
+5. Select the worksheet tab containing contacts.
+6. Tap **Load contacts**.
+7. Approve creation of missing operational fields.
+8. Test swipe, call, WhatsApp and call-outcome logging.
+9. Confirm `PWA_Call_Log` was created in the selected spreadsheet.
+
+## Expected headings
+
+The importer recognises common variants of customer/name, phone/mobile/telephone and remark/notes/comment headings. It appends missing operational columns only after confirmation.
+
+## Release 1.1.0
+
+- Replaced fixed Apps Script backend with direct per-user Google OAuth access.
+- Added Google Picker spreadsheet selection and worksheet-tab selection.
+- Added reconnect, change-sheet and disconnect controls.
+- Added direct Sheets API reads, updates and `PWA_Call_Log` appends.
+- Added `config.js` for the private replacement key insertion step.
+- New service-worker cache `contact-caller-v1.1.0`, with stale-cache cleanup.
