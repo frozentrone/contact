@@ -1,63 +1,31 @@
-# Contact Caller PWA v1.1.0
+# Contact Caller PWA v1.2.0
 
-Direct Google sign-in, Google Picker spreadsheet selection, worksheet selection, swipeable contact cards, calls, WhatsApp click-to-chat, remarks and append-only activity logging.
+## Added
+- Drag-following animated swipe carousel with adjacent previews
+- Completion, attempted and remaining progress dashboard
+- Pending-only filter and Next pending navigation
+- Conservative Malaysia-aware telephone review and correction suggestions
+- Explicit Google Sheets save for corrected numbers
+- SMS and optional Map actions
+- English and Simplified Chinese interface toggle
+- Reduced-motion support
+- Clear Google Sheets save status
 
-## Configure before deployment
+## Preserved
+Google OAuth, Google Picker, worksheet selection, flexible headings, required-field creation, detailed outcomes, WhatsApp, and `PWA_Call_Log`.
 
-Open `config.js` and replace:
-
-```text
-PASTE_REPLACEMENT_API_KEY_HERE
-```
-
-with the replacement, website-restricted Google API key. Do not add a client secret.
-
-The OAuth client ID, project number and production URL are already configured for:
-
-```text
-https://frozentrone.github.io/contact/
-```
-
-## Google Cloud requirements
-
-- Google Sheets API enabled
-- Google Drive API enabled
-- Google Picker API enabled
-- OAuth Web client authorised for `https://frozentrone.github.io`
-- API key allowed for `https://frozentrone.github.io/*` and `https://docs.google.com/*`
-- API key restricted to Google Picker API and Google Drive API
-- `drive.file` scope configured
-- Testing account included as an OAuth test user
+## Configuration
+Keep the deployed Google API key in `config.js`. The browser key is public by design and must remain restricted to `https://frozentrone.github.io/*`, `https://docs.google.com/*`, Google Picker API and Google Drive API. Never place an OAuth client secret in this package.
 
 ## Deploy
+Replace all files in the GitHub `contact` repository root. GitHub Pages URL: `https://frozentrone.github.io/contact/`. Because this release uses cache `contact-caller-v1.2.0`, reload twice after deployment or clear site data if an older interface remains.
 
-Upload all files in this directory to the root of the `contact` GitHub repository, enable GitHub Pages from the `main` branch root, then open:
-
-```text
-https://frozentrone.github.io/contact/
-```
-
-## Test workflow
-
-1. Tap **Sign in with Google**.
-2. Select the configured test account and approve access.
-3. Tap **Choose Google Sheet**.
-4. Select a spreadsheet in Google Picker.
-5. Select the worksheet tab containing contacts.
-6. Tap **Load contacts**.
-7. Approve creation of missing operational fields.
-8. Test swipe, call, WhatsApp and call-outcome logging.
-9. Confirm `PWA_Call_Log` was created in the selected spreadsheet.
-
-## Expected headings
-
-The importer recognises common variants of customer/name, phone/mobile/telephone and remark/notes/comment headings. It appends missing operational columns only after confirmation.
-
-## Release 1.1.0
-
-- Replaced fixed Apps Script backend with direct per-user Google OAuth access.
-- Added Google Picker spreadsheet selection and worksheet-tab selection.
-- Added reconnect, change-sheet and disconnect controls.
-- Added direct Sheets API reads, updates and `PWA_Call_Log` appends.
-- Added `config.js` for the private replacement key insertion step.
-- New service-worker cache `contact-caller-v1.1.0`, with stale-cache cleanup.
+## Verification
+1. Sign in and select a spreadsheet and worksheet.
+2. Approve missing fields.
+3. Swipe with drag feedback and tap adjacent cards.
+4. Test Pending only and Next pending.
+5. Edit a number, review the suggestion, save, and verify the source cell.
+6. Record an outcome and verify current-state columns and `PWA_Call_Log`.
+7. Test Call, WhatsApp, SMS and Map where an address exists.
+8. Toggle English/Chinese and Reduced Motion.
