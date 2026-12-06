@@ -1,28 +1,36 @@
-# Contact Caller PWA v1.2.1
+# Contact Caller PWA v1.2.2
 
-## Layout update
-- Full-width contact card with no previous/next previews
-- Compact header and menu button
-- Search, pending filter, progress, activity, language, Google connection and preferences moved into a collapsible menu dialog
-- Phone editor collapses behind Edit
-- Outcome choices moved into a Log outcome dialog
-- Map remains conditional on an address field
-- Swipe navigation, Previous, Next pending and Next remain available
+Installable, mobile-first PWA for Google Sheets contact calling and communication logging.
 
-## Preserved
-Google OAuth, Google Picker, worksheet selection, flexible headings, required-field creation, phone validation and correction, SMS, WhatsApp, call logging and `PWA_Call_Log`.
+## v1.2.2 changes
+- Icon-led Call, WhatsApp, SMS and conditional Map actions
+- Four one-tap, icon-led outcome controls visible on every contact card
+- Latest status, latest attempt date/time and attempt count shown by default
+- Per-contact detailed log collapsed by default
+- Detailed log loads `PWA_Call_Log` on demand and shows newest events first
+- History entries show date/time, channel, action/outcome, number and remark
+- Call, WhatsApp and SMS opening actions are logged
+- Full-width contact-first layout retained
+
+## PWA packaging
+- `manifest.webmanifest` with 192px and 512px maskable icons
+- Offline fallback page
+- Service worker cache `contact-caller-v1.2.2`
+- Automatic stale-cache removal during activation
+- Relative paths for `https://frozentrone.github.io/contact/`
 
 ## Configuration
-Insert the working restricted browser API key into `config.js`. The browser key is visible by design and must remain restricted to `https://frozentrone.github.io/*`, `https://docs.google.com/*`, Google Picker API and Google Drive API. Never include a client secret.
+Insert the working restricted browser API key in `config.js`. The browser key is public by design and must remain restricted to `https://frozentrone.github.io/*`, `https://docs.google.com/*`, Google Picker API and Google Drive API. Never include a client secret.
 
 ## Deploy
-Replace all files in the GitHub `contact` repository root. The release uses cache `contact-caller-v1.2.1` and removes stale caches during activation. Reload twice after deployment or clear site data if an older interface remains.
+Replace every file in the GitHub `contact` repository root. Reload twice after GitHub Pages deploys, or clear site data if an older service worker remains.
 
 ## Verification
-1. Sign in, choose a spreadsheet and worksheet, and load contacts.
-2. Confirm the contact card fills the available width.
-3. Swipe left/right and test Previous, Next pending and Next.
-4. Open Menu and test search, pending filter, progress, activity, language and account controls.
-5. Expand Edit, test a phone correction and verify the source Google Sheets cell.
-6. Log each outcome and verify current-state columns and `PWA_Call_Log`.
-7. Test Call, WhatsApp, SMS and conditional Map.
+1. Install from Android browser and launch from the app icon.
+2. Select a spreadsheet and load contacts.
+3. Test icon actions for Call, WhatsApp and SMS.
+4. Log all four outcomes and verify the source row and `PWA_Call_Log`.
+5. Confirm the latest status is visible while detailed history starts collapsed.
+6. Expand detailed history and verify dates, times, channels, outcomes, numbers and remarks.
+7. Change contacts and confirm the history collapses.
+8. Test offline launch and reconnection.
