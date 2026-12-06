@@ -34,3 +34,5 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
 #exitDialog .inline{margin-top:12px}#exitAnywayBtn{width:100%;margin-top:8px}
 /* v1.4.3 visible release information */
 .appMeta{display:flex;align-items:center;gap:6px;min-height:16px}.appMeta span{color:#557087;font-size:10px}.appMeta small{font-size:11px}.appMeta #versionLabel{color:var(--cyan);font-weight:800;letter-spacing:.04em}.aboutRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}.aboutRow strong{color:var(--cyan);font-variant-numeric:tabular-nums}
+/* v1.4.4 OAuth diagnostics */
+.authDiagnostics{margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0b1524}.authDiagnostics summary{cursor:pointer;color:var(--cyan);font-size:12px;font-weight:700}.diagnosticText{margin:9px 0;color:var(--muted);font-size:12px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.authDiagnostics button{width:100%;padding:8px;font-size:12px}
