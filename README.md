@@ -1,11 +1,13 @@
-# Contact Caller PWA v1.9.1
+# Contact Caller PWA v2.0.0
 
-## Changes
-- Status, Search and Performance open in a dedicated panel from the contact-card status button.
-- Removed Search, Progress and Performance from the main settings menu.
-- Failed is treated as closed and excluded from Pending.
-- Pending includes Not contacted, Interested, No answer and Follow-up due.
-- Search result and dashboard selections close the dedicated panel and display the selected contacts.
+## Separate call and lead states
+- Call Outcome: Answered, No answer, Failed, Call later, Not contacted.
+- Lead Status: New, Interested, Not interested, Appointed agent, Viewing arranged, Negotiating, Deal completed, Do not contact.
+- Replaces misleading Successful with Answered.
+- Adds visible Call Outcome and Lead Status worksheet columns.
+- Keeps technical Last Call Outcome hidden.
+- Status filtering and Performance Summary now use Lead Status.
+- Pending excludes Failed calls, future follow-ups, Not interested, Deal completed and Do not contact.
+- Existing Interested rows migrate to Interested; old Successful rows migrate to Answered + New rather than assuming business conversion.
 
-## Deployment
-Keep the deployed working `config.js`, or place the restricted Google API key into the packaged `config.js`. Replace all other files in the repository root. Cache and assets are versioned `1.9.1`.
+Keep the deployed working `config.js`, or place the restricted Google API key in the packaged file before deployment.
