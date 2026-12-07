@@ -1,18 +1,17 @@
-# Contact Caller PWA v1.7.1
+# Contact Caller PWA v1.7.2
 
-## Phone validity checker restored
-- Validates every displayed phone number
-- Revalidates live while editing
-- Validates before Save number, Call, SMS and WhatsApp
-- Disables communication actions for invalid numbers
-- Blocks invalid saves unless the user deliberately chooses Save anyway
-- Accepts spaces, brackets, hyphens, leading `+`, `00` international prefixes and local `0` prefixes
-- Uses the configured default country code for domestic numbers
-- Provides strict Malaysian mobile and fixed-line length/prefix checks
-- Provides E.164 length and format checks for other international numbers, clearly labelled as not country-prefix verified
-- Rejects letters, malformed plus signs, unsupported star/hash service numbers, too-short numbers and numbers exceeding the 15-digit E.164 maximum
+## SMS introduction template
+- Adds Agent name, optional business/agency name, service area and callback phone number settings
+- Adds an editable SMS template for introducing property sales and rental services
+- Supports placeholders: `{{name}}`, `{{phone}}`, `{{agent_name}}`, `{{business_name}}`, `{{area}}`, `{{agent_phone}}`
+- SMS opens an editable preview before launching the phone's messaging app
+- Open SMS is disabled until the contact number, agent name and callback number are valid
+- Logs `SMS · Opened` only when the messaging app is launched
+- Does not claim an SMS was sent or delivered
+- WhatsApp uses the same agent placeholders and validates the callback details
 
-The checker detects format and numbering-plan plausibility. It cannot confirm whether a number is assigned, active, reachable or belongs to the intended contact.
+## Default SMS
+Hi `{{name}}`, this is `{{agent_name}}`. I help clients buy, sell and rent properties in `{{area}}`. If you or someone you know needs help with a property, feel free to call or WhatsApp me on `{{agent_phone}}`. Thank you.
 
 ## Deployment
-Retain the working deployed `config.js`, or place the restricted API key in this package before uploading. Replace the remaining application files. Cache, static label, runtime label and assets are versioned `1.7.1`.
+Retain the working deployed `config.js`, or place the restricted API key in this package before uploading. Replace the remaining application files. Cache, static label, runtime label and assets are versioned `1.7.2`.
