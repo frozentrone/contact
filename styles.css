@@ -161,3 +161,53 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
   }
 }
 
+/* v2.6.2 Lead Status visual refinement */
+#card .leadStatusButtons button {
+  min-height: 82px !important;
+  height: 82px !important;
+  padding: 10px 5px !important;
+  justify-content: center !important;
+  align-content: center !important;
+  gap: 7px !important;
+  color: #fff !important;
+  border-width: 2px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 3px 8px rgba(0,0,0,.22) !important;
+}
+#card .leadStatusButtons button b {
+  font-size: 30px !important;
+  line-height: .9 !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.28) !important;
+}
+#card .leadStatusButtons button span {
+  font-size: 12px !important;
+  line-height: 1.08 !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
+}
+#card .leadStatusButtons button[data-lead-status="Interested"]{background:#713fc2!important;border-color:#a77be6!important}
+#card .leadStatusButtons button[data-lead-status="Not interested"]{background:#a13f55!important;border-color:#d47789!important}
+#card .leadStatusButtons button[data-lead-status="Appointed agent"]{background:#16835d!important;border-color:#55c79e!important}
+#card .leadStatusButtons button[data-lead-status="Viewing arranged"]{background:#2568b5!important;border-color:#6aa7ea!important}
+#card .leadStatusButtons button[data-lead-status="Negotiating"]{background:#a46b08!important;border-color:#e0a93c!important}
+#card .leadStatusButtons button[data-lead-status="Deal completed"]{background:#087843!important;border-color:#52c98d!important}
+#card .leadStatusButtons button.active {
+  border-color:#fff!important;
+  box-shadow:0 0 0 3px rgba(39,211,226,.7), inset 0 1px 0 rgba(255,255,255,.22), 0 4px 12px rgba(0,0,0,.3)!important;
+  filter:saturate(1.2) brightness(1.08)!important;
+}
+#card .leadStatusButtons button:disabled {
+  opacity:.46!important;
+  filter:saturate(.6)!important;
+}
+@media(max-width:430px){
+  #card .leadStatusButtons button{min-height:78px!important;height:78px!important;padding:8px 4px!important;gap:6px!important}
+  #card .leadStatusButtons button b{font-size:28px!important}
+  #card .leadStatusButtons button span{font-size:11px!important}
+}
+@media(max-width:360px){
+  #card .leadStatusButtons button{min-height:72px!important;height:72px!important;gap:5px!important}
+  #card .leadStatusButtons button b{font-size:25px!important}
+  #card .leadStatusButtons button span{font-size:10px!important}
+}
+
