@@ -1,11 +1,11 @@
-# Contact Caller PWA v2.4.0
+# Contact Caller PWA v2.5.0
 
-Local-workbook release:
-- Creates an IndexedDB copy of the selected workbook/worksheet, contacts and both history logs.
-- Loads call and lead-status history once during workbook synchronisation; browsing history no longer rereads the full logs per contact.
-- Stores local contact changes immediately through the existing in-memory model and snapshots them to IndexedDB.
-- Queues failed/offline/HTTP 429 and server-error write requests in IndexedDB.
-- Retries queued writes when the user selects Sync now or the device returns online.
-- Can restore the last local workbook copy if the initial Google Sheets read fails.
-- Adds Sync now, pending-change status and Refresh local copy controls to the menu.
-- Keeps Google Sheets as the cloud master while the local copy drives browsing and history display.
+Strict local-first synchronisation release:
+- During normal use, Call Outcome, Lead Status, remarks, follow-ups, phone edits and logs are stored locally and queued in IndexedDB.
+- Ordinary contact navigation and history browsing perform no Google Sheets reads.
+- Ordinary data changes perform no immediate Google Sheets writes.
+- `Sync now` uploads queued writes, then refreshes both remote logs and the local snapshot.
+- Selecting/loading a workbook or explicitly choosing Refresh local copy performs a controlled remote synchronisation.
+- Automatic online reconnection no longer starts a background sync.
+- Repeated non-append updates to the same API path are consolidated in the local queue; append-only log entries remain separate.
+- The UI reports `Local · pending sync` until Google confirms the queued changes.
