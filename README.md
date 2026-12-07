@@ -1,14 +1,6 @@
-# Contact Caller PWA v2.3.0
+# Contact Caller PWA v2.3.1
 
-Reliability and maintainability release:
-- Escapes all spreadsheet-derived values in session activity and combined history by rendering with text nodes.
-- Separates the pinned displayed contact from the filtered list, keeping filters and counts truthful.
-- Adds request protection so stale history requests cannot overwrite newer contact history.
-- Adds save locks for Call Outcome and Lead Status buttons.
-- Handles row-save and log-save failures separately and reports partial log failures accurately.
-- Deletes only matching log rows during reset; it no longer clears and rewrites whole log sheets.
-- Adds explicit button types throughout the HTML.
-- Service worker caches only successful responses and tolerates an individual optional precache failure.
-- Consolidates final component CSS rules while preserving the compact layout.
-
-The packaged `config.js` remains a placeholder as requested.
+- Fixes Close and Cancel buttons in dialogs after the v2.3.0 explicit-button-type hardening.
+- Buttons with `value="cancel"` inside `form method="dialog"` now use `type="submit"` and `formnovalidate`, allowing the browser to close the dialog correctly.
+- Other action buttons remain `type="button"` to prevent accidental form submission.
+- No contact, filter, logging, reset, WhatsApp or Google Sheets logic was changed.
