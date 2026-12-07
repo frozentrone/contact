@@ -1,7 +1,9 @@
-# Contact Caller PWA v2.1.1
+# Contact Caller PWA v2.2.0
 
-- Fixes `historyTab is not defined`.
-- Uses one chronological activity log for both call outcomes and lead-status changes.
-- Call entries and lead-status entries are visually distinguished.
-- Lead-status notes, previous/new values, timestamp and agent remain visible.
-- Protected Clear all statuses remains included.
+- Lead Status is presented as buttons rather than a dropdown.
+- Lead-status buttons are disabled until the call outcome is Answered.
+- Pressing a lead-status button immediately updates the worksheet and records a `PWA_Lead_Status_Log` entry.
+- Removes the explanatory audit-log sentence and the separate lead-status confirmation dialog.
+- The current lead-status button is visibly highlighted.
+- Unified call and lead-status activity log remains included.
+- Clear all statuses and history remains included.

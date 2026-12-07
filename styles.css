@@ -89,3 +89,6 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
 
 /* v2.1.1 unified activity log */
 .leadHistoryEntry{border-left:3px solid #9666d5}.callHistoryEntry{border-left:3px solid var(--cyan)}
+
+/* v2.2.0 button-based lead status */
+.leadStatusButtonsWrap{display:block!important;margin:10px 0}.leadStatusHeading{font-size:12px;font-weight:800;margin-bottom:3px}.leadStatusButtonsWrap>small{display:block;margin-bottom:7px}.leadStatusButtons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.leadStatusButtons button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:6px 3px;background:#1a2a3f;border:1px solid var(--line);font-size:10px;line-height:1.15}.leadStatusButtons button b{font-size:16px}.leadStatusButtons button.active{border-color:#b78cff;box-shadow:0 0 0 2px rgba(183,140,255,.25)}.leadStatusButtons button:disabled{opacity:.3;filter:grayscale(.8);cursor:not-allowed}@media(max-width:430px){.leadStatusButtons{grid-template-columns:repeat(2,minmax(0,1fr))}}
