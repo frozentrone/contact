@@ -1,8 +1,7 @@
-# Contact Caller PWA v2.3.2
+# Contact Caller PWA v2.3.3
 
-- Fixes the SMS action not opening the device SMS application.
-- SMS no longer requires optional agent-profile fields to be complete.
-- The Open SMS button is enabled whenever the selected contact number is valid.
-- Uses `window.location.assign()` with the platform-appropriate `sms:` URI.
-- Closes the message dialog before handing off to the SMS application.
-- SMS logging runs independently, so a logging delay or failure cannot block the SMS hand-off.
+- Fixes the combined activity log closing and appearing cleared for subsequent contacts after selecting Not interested.
+- If the activity log is open, it remains open while navigating and automatically loads the newly displayed contact's history.
+- Invalidates any previous in-flight history request before loading the next contact.
+- Corrects Next and Previous navigation after a status-changed contact is pinned outside the active filter, avoiding skipped contacts.
+- No log rows are deleted when selecting Not interested.
