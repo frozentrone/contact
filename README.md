@@ -1,6 +1,7 @@
-# Contact Caller PWA v2.2.2
+# Contact Caller PWA v2.2.3
 
-- Removes the Do not contact Lead Status button.
-- Makes the six remaining Lead Status buttons more compact.
-- Uses a three-column grid with shorter buttons, smaller icons and reduced spacing.
-- Existing Do not contact rows can still be displayed by the legacy filter, but the status can no longer be assigned from the contact card.
+- Fixes WhatsApp opening the main menu.
+- WhatsApp now opens its message dialog directly when the selected phone number is valid.
+- Incomplete optional agent/template profile fields no longer redirect WhatsApp to Settings.
+- Adds explicit `type="button"` to the WhatsApp and menu buttons.
+- Stops WhatsApp click propagation to prevent any unrelated click handler from firing.
