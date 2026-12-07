@@ -98,3 +98,6 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
 
 /* v2.2.2 compact lead status buttons */
 .leadStatusButtons{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.leadStatusButtons button{flex-direction:row;gap:4px;min-height:36px;padding:4px 5px;font-size:9px}.leadStatusButtons button b{font-size:12px}.leadStatusButtonsWrap>small{margin-bottom:5px;font-size:10px}@media(max-width:430px){.leadStatusButtons{grid-template-columns:repeat(3,minmax(0,1fr))}.leadStatusButtons button{min-height:34px;padding:3px;font-size:8.5px}}
+/* v2.2.5 match lead-status text to call-outcome text */
+.leadStatusButtons button,.leadStatusButtons button span{font-size:11px;line-height:1.1}
+@media(max-width:430px){.leadStatusButtons button,.leadStatusButtons button span{font-size:11px}}
