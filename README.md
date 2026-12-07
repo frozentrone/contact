@@ -1,17 +1,22 @@
-# Contact Caller PWA v1.7.2
+# Contact Caller PWA v1.8.0
 
-## SMS introduction template
-- Adds Agent name, optional business/agency name, service area and callback phone number settings
-- Adds an editable SMS template for introducing property sales and rental services
-- Supports placeholders: `{{name}}`, `{{phone}}`, `{{agent_name}}`, `{{business_name}}`, `{{area}}`, `{{agent_phone}}`
-- SMS opens an editable preview before launching the phone's messaging app
-- Open SMS is disabled until the contact number, agent name and callback number are valid
-- Logs `SMS · Opened` only when the messaging app is launched
-- Does not claim an SMS was sent or delivered
-- WhatsApp uses the same agent placeholders and validates the callback details
+## Cleaner worksheet schema
+- Adds a visible `Call Status` column if missing
+- Populates status for existing contacts whenever the worksheet loads
+- Updates Call Status whenever an outcome or follow-up changes
+- Keeps `Remark` and `Next Follow-up` visible
+- Hides only Contact Caller technical columns: `Contact ID`, `Last Call Attempt`, `Last Call Outcome`, `Attempt Count`, and `Last Updated`
+- Does not hide, move, or delete original customer/property columns
 
-## Default SMS
-Hi `{{name}}`, this is `{{agent_name}}`. I help clients buy, sell and rent properties in `{{area}}`. If you or someone you know needs help with a property, feel free to call or WhatsApp me on `{{agent_phone}}`. Thank you.
+## Status values and conditional formatting
+- `Successful`: green, bold
+- `Failed`: red, bold
+- `No answer`: orange
+- `Follow-up scheduled`: blue
+- `Follow-up due`: amber, bold
+- `Not contacted`: grey
+
+Formatting applies only to Call Status cells. Existing Contact Caller status rules on that column are removed before the six current rules are installed, preventing duplicate rules on repeated loads.
 
 ## Deployment
-Retain the working deployed `config.js`, or place the restricted API key in this package before uploading. Replace the remaining application files. Cache, static label, runtime label and assets are versioned `1.7.2`.
+Retain the working deployed `config.js`, or place the restricted API key in this package before uploading. Replace the remaining application files. Cache, static label, runtime label and assets are versioned `1.8.0`.
