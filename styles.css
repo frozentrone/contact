@@ -162,3 +162,6 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
 #autoCorrectPhone{margin:7px 0 2px;background:#1f5d69;border-color:#42b9c9;color:#fff}
 
 .batchPhoneList{display:grid;gap:8px;margin:12px 0;max-height:42vh;overflow:auto}.batchPhoneRow{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--line);border-radius:11px;background:#0b1524}.batchPhoneRow input{width:20px;height:20px}.batchPhoneRow span,.batchPhoneRow strong,.batchPhoneRow small{display:block}.batchPhoneRow small{margin-top:4px;overflow-wrap:anywhere}.batchPhoneRow.manual{opacity:.68}
+
+/* v2.11.1 missing-phone safety */
+#phoneDisplay:empty::after{content:'No phone number';color:var(--muted)}
