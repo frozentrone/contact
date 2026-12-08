@@ -178,3 +178,9 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
 #card .remarkBox .remarkState{position:absolute!important;left:11px!important;bottom:12px!important;right:116px!important;max-width:none!important;margin:0!important;line-height:1.2!important}
 @media(max-width:430px){#card .callOutcomes>button,#card .leadStatusButtons>button{height:50px!important;min-height:50px!important;padding:4px 3px!important;gap:2px!important}#card .callOutcomes>button b,#card .leadStatusButtons>button b{font-size:15px!important}#card .callOutcomes>button span,#card .leadStatusButtons>button span{min-height:22px!important;font-size:10px!important;line-height:1.05!important}#card .leadStatusButtons{grid-template-columns:repeat(3,minmax(0,1fr))!important}#card .remarkBox .insideRemark{width:88px!important;min-width:88px!important}#card .remarkBox textarea#remark{padding-right:104px!important}}
 @media(max-width:360px){#card .callOutcomes>button b,#card .leadStatusButtons>button b{font-size:14px!important}#card .callOutcomes>button span,#card .leadStatusButtons>button span{font-size:9px!important}}
+
+/* v2.11.3 app-like mobile viewport */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+input,select,textarea,button{font-size:max(16px,1em)}
+#card .callOutcomes>button span,#card .leadStatusButtons>button span{font-size:11px}
+@media(max-width:430px){#card .callOutcomes>button span,#card .leadStatusButtons>button span{font-size:10px}}

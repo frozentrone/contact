@@ -1,9 +1,8 @@
-# Contact Caller PWA v2.11.2
+# Contact Caller PWA v2.11.3
 
-- Unifies Call Outcome and Lead Status button layout logic.
-- Keeps Lead Status at three columns by two rows on phone.
-- Uses compact icons and vertically centred icon-label groups on phone.
-- Uses consistent check-mark placement, sizing and spacing across status buttons.
-- Anchors the Remark Save button inside the textarea with fixed dimensions and reserved text space.
-- Prevents saving-state text from moving the Save button.
-- Retains missing-phone safety, reviewed batch correction, duplicate suppression and frozen queues.
+- Uses an app-like fixed mobile viewport.
+- Requests minimum and maximum scale 1 with user scaling disabled.
+- Suppresses pinch and rapid double-tap zoom where the browser permits it.
+- Preserves normal one-finger vertical scrolling and taps.
+- Keeps form controls at 16 px or larger to avoid automatic focus zoom on mobile browsers.
+- Retains unified status buttons, anchored Remark Save, missing-phone safety, batch correction and duplicate suppression.
