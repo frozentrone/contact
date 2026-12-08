@@ -165,3 +165,16 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
 
 /* v2.11.1 missing-phone safety */
 #phoneDisplay:empty::after{content:'No phone number';color:var(--muted)}
+
+/* v2.11.2 unified status-button layout and anchored remark save */
+#card .callOutcomes>button,#card .leadStatusButtons>button{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;height:54px!important;min-height:54px!important;padding:5px 4px!important;gap:3px!important;border-radius:10px!important;text-align:center!important}
+#card .callOutcomes>button b,#card .leadStatusButtons>button b{display:block!important;width:100%!important;font-size:20px!important;line-height:1!important;text-align:center!important;flex:0 0 auto!important}
+#card .callOutcomes>button span,#card .leadStatusButtons>button span{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:24px!important;font-size:11px!important;font-weight:800!important;line-height:1.05!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#card .callOutcomes button.latestValue::after,#card .leadStatusButtons button.latestValue::after{top:3px!important;right:5px!important;font-size:10px!important;line-height:1!important}
+#card .remarkBox{position:relative!important;isolation:isolate!important}
+#card .remarkBox textarea#remark{display:block!important;width:100%!important;padding:10px 112px 48px 10px!important}
+#card .remarkBox .insideRemark{position:absolute!important;right:9px!important;bottom:9px!important;top:auto!important;left:auto!important;width:96px!important;height:38px!important;min-width:96px!important;min-height:38px!important;margin:0!important;padding:7px 9px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;z-index:3!important;transform:none!important}
+#card .remarkBox .insideRemark:active{transform:scale(.97)!important}
+#card .remarkBox .remarkState{position:absolute!important;left:11px!important;bottom:12px!important;right:116px!important;max-width:none!important;margin:0!important;line-height:1.2!important}
+@media(max-width:430px){#card .callOutcomes>button,#card .leadStatusButtons>button{height:50px!important;min-height:50px!important;padding:4px 3px!important;gap:2px!important}#card .callOutcomes>button b,#card .leadStatusButtons>button b{font-size:15px!important}#card .callOutcomes>button span,#card .leadStatusButtons>button span{min-height:22px!important;font-size:10px!important;line-height:1.05!important}#card .leadStatusButtons{grid-template-columns:repeat(3,minmax(0,1fr))!important}#card .remarkBox .insideRemark{width:88px!important;min-width:88px!important}#card .remarkBox textarea#remark{padding-right:104px!important}}
+@media(max-width:360px){#card .callOutcomes>button b,#card .leadStatusButtons>button b{font-size:14px!important}#card .callOutcomes>button span,#card .leadStatusButtons>button span{font-size:9px!important}}

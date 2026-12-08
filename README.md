@@ -1,9 +1,9 @@
-# Contact Caller PWA v2.11.1
+# Contact Caller PWA v2.11.2
 
-- Prevents contacts without phone numbers from displaying the previous contact's number.
-- Clears stale call and SMS links and disables Call, SMS and WhatsApp for missing numbers.
-- Shows No phone number while keeping Edit available.
-- Supports adding the first number to the worksheet's first recognised phone column.
-- Shows a Missing numbers count in Batch auto-correct.
-- Empty phone entries are never auto-corrected.
-- Retains reviewed batch correction, duplicate suppression and frozen queues.
+- Unifies Call Outcome and Lead Status button layout logic.
+- Keeps Lead Status at three columns by two rows on phone.
+- Uses compact icons and vertically centred icon-label groups on phone.
+- Uses consistent check-mark placement, sizing and spacing across status buttons.
+- Anchors the Remark Save button inside the textarea with fixed dimensions and reserved text space.
+- Prevents saving-state text from moving the Save button.
+- Retains missing-phone safety, reviewed batch correction, duplicate suppression and frozen queues.
