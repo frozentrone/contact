@@ -1,10 +1,8 @@
-# Contact Caller PWA v2.10.0
+# Contact Caller PWA v2.10.1
 
-- Detects strong duplicates when contacts share any normalised phone number.
-- Handles local, international and formatted variants through the existing phone normalisation rules.
-- Keeps the earliest worksheet row as the primary queue contact.
-- Suppresses secondary copies from Previous/Next queues without deleting or merging worksheet rows.
-- Shows a matching-record badge and review dialog on the primary contact.
-- Provides Keep separate, stored locally by the duplicate group's Contact IDs.
-- Supports cross-matching where multi-number contacts connect otherwise separate rows.
-- Retains frozen filtered queues, empty-state recovery, mandatory Later dates and autosave.
+- Adds an Auto-correct option for invalid phone numbers when a safe valid correction can be derived.
+- Handles spaces, punctuation, 00 international prefixes, local trunk prefixes, existing country codes and missing Malaysian trunk prefixes for recognised mobile/fixed-line patterns.
+- Shows the corrected E.164 number before saving; the user must still press Save number.
+- Does not guess when no validated correction is available.
+- Rebuilds duplicate groups after a corrected number is saved.
+- Retains duplicate suppression, frozen filtered queues, Later validation and autosave.

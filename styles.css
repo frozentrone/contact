@@ -157,3 +157,6 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
 /* v2.10.0 strong duplicate detection by normalised phone */
 .duplicateBadge{margin-top:5px;padding:4px 8px;min-height:28px;background:#563b78;border-color:#a783d3;color:#fff;font-size:11px;border-radius:999px}
 .duplicateList{display:grid;gap:8px;margin:12px 0}.duplicateRow{padding:10px;border:1px solid var(--line);border-radius:11px;background:#0b1524}.duplicateRow strong,.duplicateRow small{display:block}.duplicateRow small{margin-top:4px;line-height:1.35}
+
+/* v2.10.1 conservative phone auto-correction */
+#autoCorrectPhone{margin:7px 0 2px;background:#1f5d69;border-color:#42b9c9;color:#fff}
