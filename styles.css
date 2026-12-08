@@ -141,3 +141,13 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
 #statusDialog .performanceGrid .filterChoice.selectedFilter{opacity:1!important;filter:saturate(1.25) brightness(1.08)!important;border-color:#fff!important;box-shadow:0 0 0 3px rgba(39,211,226,.7),0 0 13px rgba(39,211,226,.38)!important;transform:translateY(-1px)}
 #statusDialog .performanceGrid .filterChoice.selectedFilter::after{content:'✓';position:absolute;top:4px;right:6px;color:var(--cyan);font-weight:900}
 #statusDialog .performanceGrid .filterChoice{position:relative}
+
+/* v2.8.2 recoverable empty state */
+#empty{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:320px;padding:24px}
+#empty.hidden{display:none!important}
+#empty h2{margin:0 0 8px}
+#emptyMessage{max-width:420px;margin:0 0 18px}
+.emptyActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:min(100%,420px)}
+.emptyActions button{min-height:48px}
+.emptyActions .primary{grid-column:1/-1;background:var(--blue)}
+@media(max-width:380px){.emptyActions{grid-template-columns:1fr}.emptyActions .primary{grid-column:auto}}
