@@ -153,3 +153,7 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
 @media(max-width:380px){.emptyActions{grid-template-columns:1fr}.emptyActions .primary{grid-column:auto}}
 
 /* v2.9.0 frozen filtered navigation session */
+
+/* v2.10.0 strong duplicate detection by normalised phone */
+.duplicateBadge{margin-top:5px;padding:4px 8px;min-height:28px;background:#563b78;border-color:#a783d3;color:#fff;font-size:11px;border-radius:999px}
+.duplicateList{display:grid;gap:8px;margin:12px 0}.duplicateRow{padding:10px;border:1px solid var(--line);border-radius:11px;background:#0b1524}.duplicateRow strong,.duplicateRow small{display:block}.duplicateRow small{margin-top:4px;line-height:1.35}
