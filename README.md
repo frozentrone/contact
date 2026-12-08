@@ -1,7 +1,7 @@
-# Contact Caller PWA v2.8.0
+# Contact Caller PWA v2.8.1
 
-- Moves contact search out of the Lead Status filter and into a dedicated main-page magnifying-glass control.
-- Uses the same selection-card style for Lead Status and Call Outcome filters.
-- The selected filter receives a bright outline, glow and check marker.
-- Non-selected filter choices are dimmed so focus remains on the active choice.
-- Retains latest contact-status highlights, combined filtering, navigation fixes and autosave intervals.
+- Fixes the Later button highlight after a follow-up is saved.
+- Later is highlighted only when Call Outcome is Call later and a follow-up date exists.
+- Call later cannot be saved without a valid future follow-up date and time.
+- Cancelling the date dialog leaves the existing outcome unchanged.
+- Retains main-page search, focused filter cards, navigation fixes and autosave intervals.
