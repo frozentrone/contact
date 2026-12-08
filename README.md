@@ -1,6 +1,7 @@
-# Contact Caller PWA v2.6.3
+# Contact Caller PWA v2.6.4
 
-- Matches Lead Status button height to Call Outcome buttons.
-- Shrinks the Lead Status icons while keeping icons above centred labels.
-- Retains distinct colours and the active-state highlight.
-- Retains local persistence, synchronisation and 1, 5 and 10 minute autosave intervals.
+- Fixes Previous and Next navigation after a status change removes the current contact from the active filtered list.
+- Navigation now resolves the displayed contact by contact ID instead of relying on a potentially stale filtered-list index.
+- Prevents overlapping navigation clicks while a local remark save is completing.
+- Prevents navigation click propagation into contact controls.
+- Retains compact colourful Lead Status buttons and autosave intervals.
