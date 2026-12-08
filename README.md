@@ -1,7 +1,9 @@
-# Contact Caller PWA v2.8.2
+# Contact Caller PWA v2.9.0
 
-- Replaces the dead-end No contacts found screen with a recoverable empty state.
-- Shows Clear filters when search or filters exclude all contacts.
-- Provides direct Search, Lead status and Call outcome controls from the empty state.
-- Distinguishes No matching contacts from a genuinely empty worksheet.
-- Retains mandatory follow-up dates for Later, status highlights and autosave intervals.
+- Freezes the navigation queue whenever a Lead Status filter, Call Outcome filter or contact search is active.
+- Contacts remain in their original session positions after their outcomes or lead statuses change.
+- Previous and Next navigate the frozen snapshot predictably.
+- Dashboard statistics continue to update live.
+- The queue rebuilds only when a filter/search changes, filters are cleared, or the worksheet is reloaded.
+- With All leads, All outcomes and no search, the normal complete live list is used.
+- Retains the recoverable empty state, mandatory Later dates, highlights and autosave intervals.

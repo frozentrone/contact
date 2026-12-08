@@ -151,3 +151,5 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
 .emptyActions button{min-height:48px}
 .emptyActions .primary{grid-column:1/-1;background:var(--blue)}
 @media(max-width:380px){.emptyActions{grid-template-columns:1fr}.emptyActions .primary{grid-column:auto}}
+
+/* v2.9.0 frozen filtered navigation session */
