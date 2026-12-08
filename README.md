@@ -1,7 +1,7 @@
-# Contact Caller PWA v2.7.1
+# Contact Caller PWA v2.8.0
 
-- Moves Call Outcome statistics into the Call Outcome filter dialog.
-- Highlights the contact's latest Call Outcome button.
-- Highlights the contact's latest Lead Status button, including while disabled.
-- Uses a bright outline, glow and check marker without replacing status colours.
-- Retains combined filters, navigation fixes and autosave intervals.
+- Moves contact search out of the Lead Status filter and into a dedicated main-page magnifying-glass control.
+- Uses the same selection-card style for Lead Status and Call Outcome filters.
+- The selected filter receives a bright outline, glow and check marker.
+- Non-selected filter choices are dimmed so focus remains on the active choice.
+- Retains latest contact-status highlights, combined filtering, navigation fixes and autosave intervals.

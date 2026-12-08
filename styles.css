@@ -122,3 +122,22 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
 #card .callOutcomes button.latestValue::after,#card .leadStatusButtons button.latestValue::after{content:'✓';position:absolute;top:2px;right:4px;color:#fff;font-size:10px;font-weight:900;text-shadow:0 1px 3px #000}
 #card .leadStatusButtons button.latestValue:disabled{opacity:1!important;filter:saturate(1.15) brightness(1.05)!important}
 @media(max-width:430px){.outcomeDialogStats .performanceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v2.8.0 main search and consistent filter selection */
+.positionBar{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr) minmax(0,.9fr) 44px!important}
+.searchMainBtn{width:44px!important;height:44px!important;padding:0!important;font-size:26px!important;background:#173650!important;border-color:#41617d!important}
+.searchDialog form>section{border-top:0!important;padding-top:4px!important}
+#statusDialog .statusFilterGrid,#outcomeDialog .statusFilterGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#statusDialog .filterChoice,#outcomeDialog .filterChoice{min-height:50px;padding:9px 7px;background:#17243a;border:2px solid var(--line);border-radius:11px;color:var(--white);transition:opacity .15s ease,filter .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+#statusDialog .statusFilterGrid:has(.selectedFilter) .filterChoice:not(.selectedFilter),#outcomeDialog .statusFilterGrid:has(.selectedFilter) .filterChoice:not(.selectedFilter){opacity:.34;filter:saturate(.45) brightness(.78)}
+#statusDialog .filterChoice.selectedFilter,#outcomeDialog .filterChoice.selectedFilter{opacity:1!important;filter:saturate(1.25) brightness(1.08)!important;border-color:#fff!important;box-shadow:0 0 0 3px rgba(39,211,226,.7),0 0 13px rgba(39,211,226,.38)!important;transform:translateY(-1px)}
+#statusDialog .filterChoice.selectedFilter::before,#outcomeDialog .filterChoice.selectedFilter::before{content:'✓ ';color:var(--cyan);font-weight:900}
+@media(max-width:620px){.positionBar{grid-template-columns:1fr 1fr 44px!important}.positionBtn{grid-column:1/-1}.searchMainBtn{grid-column:3}}
+@media(max-width:380px){#statusDialog .statusFilterGrid,#outcomeDialog .statusFilterGrid{grid-template-columns:1fr}}
+
+/* Lead Status statistic cards are also the consistent selector */
+#statusDialog .performanceGrid:has(.selectedFilter) .filterChoice:not(.selectedFilter){opacity:.34;filter:saturate(.45) brightness(.78)}
+#statusDialog .performanceGrid .filterChoice{min-height:60px;background:#17243a;border:2px solid var(--line);transition:opacity .15s ease,filter .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+#statusDialog .performanceGrid .filterChoice.selectedFilter{opacity:1!important;filter:saturate(1.25) brightness(1.08)!important;border-color:#fff!important;box-shadow:0 0 0 3px rgba(39,211,226,.7),0 0 13px rgba(39,211,226,.38)!important;transform:translateY(-1px)}
+#statusDialog .performanceGrid .filterChoice.selectedFilter::after{content:'✓';position:absolute;top:4px;right:6px;color:var(--cyan);font-weight:900}
+#statusDialog .performanceGrid .filterChoice{position:relative}
