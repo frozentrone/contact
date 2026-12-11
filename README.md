@@ -1,3 +1,14 @@
+## Contact Caller PWA v2.11.10
+
+- About is last in the menu. Added spacing above Message templates.
+- Startup filters are All leads and All outcomes. Selecting a filter keeps its panel open. Performance cards show only one selection tick.
+- Changing Answered to another call outcome resets Lead Status to New unless it is Do not contact. A reset is recorded in lead history.
+- Clear this contact's activity log deletes matching Contact ID rows in both log tabs, after confirmation, online only, with no pending writes. The main contact sheet is not edited by this action.
+
+### Deploy and verify
+
+Replace app.js, index.html, styles.css, sw.js and version.json together. Keep working config.js. Check version and filter controls, then test a status reset and single-contact history clear on a workbook copy containing two test contacts. Verify that the second contact's logs and both main rows remain intact after the history clear. Do not edit the log tabs during this test. Check normal PWA update and offline behaviour.
+
 ## Contact Caller PWA v2.11.9
 
 Removes the composer checkbox and helper text. Copy draft, manual sending and the Do not contact block remain. Deploy app.js, index.html, sw.js and version.json together; retain your working config.js and styles.css.

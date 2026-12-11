@@ -131,7 +131,7 @@ header .iconBtn{width:34px!important;height:34px!important;font-size:19px!import
 #statusDialog .filterChoice,#outcomeDialog .filterChoice{min-height:50px;padding:9px 7px;background:#17243a;border:2px solid var(--line);border-radius:11px;color:var(--white);transition:opacity .15s ease,filter .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease}
 #statusDialog .statusFilterGrid:has(.selectedFilter) .filterChoice:not(.selectedFilter),#outcomeDialog .statusFilterGrid:has(.selectedFilter) .filterChoice:not(.selectedFilter){opacity:.34;filter:saturate(.45) brightness(.78)}
 #statusDialog .filterChoice.selectedFilter,#outcomeDialog .filterChoice.selectedFilter{opacity:1!important;filter:saturate(1.25) brightness(1.08)!important;border-color:#fff!important;box-shadow:0 0 0 3px rgba(39,211,226,.7),0 0 13px rgba(39,211,226,.38)!important;transform:translateY(-1px)}
-#statusDialog .filterChoice.selectedFilter::before,#outcomeDialog .filterChoice.selectedFilter::before{content:'✓ ';color:var(--cyan);font-weight:900}
+#statusDialog .filterChoice.selectedFilter:not(.performanceGrid .filterChoice)::before,#outcomeDialog .filterChoice.selectedFilter::before{content:'✓ ';color:var(--cyan);font-weight:900}
 @media(max-width:620px){.positionBar{grid-template-columns:1fr 1fr 44px!important}.positionBtn{grid-column:1/-1}.searchMainBtn{grid-column:3}}
 @media(max-width:380px){#statusDialog .statusFilterGrid,#outcomeDialog .statusFilterGrid{grid-template-columns:1fr}}
 
@@ -202,3 +202,6 @@ input,select,textarea,button{font-size:max(16px,1em)}
 #sharedComposer .shared-msg-consent{display:flex;gap:.5rem;align-items:flex-start;margin-top:.7rem}
 #sharedComposer .shared-msg-consent input{width:auto;flex:none;margin-top:.2em}
 #sharedComposer [hidden],.shared-template-settings [hidden]{display:none!important}
+
+#menuDialog .shared-template-settings{margin-top:16px}
+#contactHistory .clearContactHistory{margin-top:12px}
