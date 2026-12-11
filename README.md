@@ -1,3 +1,9 @@
+## Contact Caller 3.0 (3.0.0)
+
+- The larger worksheet name next to the contact counter opens a picker for other visible tabs in the same spreadsheet. The counter still opens Go to contact.
+- Sync & switch saves the current remark, verifies the workbook queue is empty, then loads the chosen worksheet. On failure the current worksheet is retained. Cancel and Android Back dismiss the topmost dialog; active confirmation is kept open while switching.
+- Replace app.js, index.html, styles.css, sw.js and version.json together over v2.11.21. Keep working config.js. Verify successful and failed switches, pending remarks, the counter and Android Back on two test tabs in the installed PWA.
+
 ## Contact Caller PWA v2.11.21
 
 - Adds Sync beside Menu. The banner button and Menu > Sync now use the same action and disable during manual sync. The existing status line reports the result, including pending writes.

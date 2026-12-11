@@ -244,6 +244,17 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 .appShell>header>div:first-child{min-width:0}
 .appMeta{flex-wrap:wrap;gap:2px 6px}
 .positionBtn{min-width:0}
-.positionBtn .positionWorksheet{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;text-align:left;color:var(--muted)}
 .positionBtn #counter{flex:0 0 auto;max-width:70%;overflow-wrap:anywhere}
 .positionBtn>span{flex:none}
+
+.positionBar .worksheetPosition{display:flex;gap:6px;align-items:stretch;min-width:0}
+.worksheetPosition>.positionBtn{padding:6px 8px;min-width:0;gap:5px}
+.worksheetPosition>.worksheetSwitchBtn{flex:1 1 auto;justify-content:flex-start}
+.worksheetPosition>.worksheetSwitchBtn[hidden]{display:none}
+#worksheetSwitchBtn #positionWorksheet{font-size:16px;font-weight:800;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.worksheetPosition>#positionBtn{flex:0 0 auto;max-width:70%}
+.worksheetPosition>#positionBtn #counter{font-size:clamp(12px,3vw,16px);max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.worksheetChoices{display:grid;gap:8px;padding:0 2px 8px}
+.worksheetChoices button{text-align:left;overflow-wrap:anywhere}
+.worksheetConfirmActions{flex-wrap:wrap}
+@media(max-width:620px){.positionBar .worksheetPosition{grid-column:1/-1}}
