@@ -1,3 +1,13 @@
+## Contact Caller PWA v2.11.20
+
+- Uses the existing Lead Status column for the message toggle. Empty means New in the app; Messaged means New with follow-up. Non-default lead statuses retain their base text, with ` | Messaged` appended only when marked. Loading does not rewrite existing Lead Status cells.
+- Message follow-up is no longer a required header. Existing legacy flags remain readable. Toggling a legacy row writes the combined status and clears its old flag in the same queued request; the old column is not deleted.
+- Pending writes sync in creation order and stop on failure so an older value cannot be retried over a newer one. Sync now reports when writes remain queued. Buttons, filters and Back handling retain their v2.11.19 layout and behavior.
+
+### Deploy and verify
+
+Sync existing changes before upgrading. Replace app.js, index.html, sw.js and version.json together; retain the deployed config.js and styles.css. First use a workbook copy without the Message follow-up header. Verify a blank Lead Status appears as New; on an eligible No answer contact, toggle on, sync and reload, then toggle off and confirm the cell is blank again. Verify both Calls filters and Android Back in the installed PWA. If testing a legacy workbook, verify the old flag is carried forward, not lost. Do not open the migrated workbook in older app versions.
+
 ## Contact Caller PWA v2.11.19
 
 Moves the message status toggle below Remark, immediately after Not interested, using the same icon-and-label lead action layout. The top bar again has Calls, Leads and Search. Message eligibility, saved flags, follow-up filters, sync and Back behavior are unchanged.
