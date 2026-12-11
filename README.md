@@ -1,3 +1,9 @@
+## Contact Caller PWA v2.11.21
+
+- Adds Sync beside Menu. The banner button and Menu > Sync now use the same action and disable during manual sync. The existing status line reports the result, including pending writes.
+- Shows the active worksheet tab name beside the filtered position counter. Long titles truncate and the button still opens Go to contact.
+- Upgrade from v2.11.20 by replacing app.js, index.html, styles.css, sw.js and version.json together. Keep working config.js. Check a long tab title, a worksheet switch, the filtered count, sync with pending edits on a test workbook, and Back in the installed app.
+
 ## Contact Caller PWA v2.11.20
 
 - Uses the existing Lead Status column for the message toggle. Empty means New in the app; Messaged means New with follow-up. Non-default lead statuses retain their base text, with ` | Messaged` appended only when marked. Loading does not rewrite existing Lead Status cells.

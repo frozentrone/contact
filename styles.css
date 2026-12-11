@@ -237,3 +237,13 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 #card .leadStatusButtons #messageStatusBtn{background:#203953!important;border-color:#56809f!important;color:#fff!important}
 #card .leadStatusButtons #messageStatusBtn[aria-pressed="true"]{background:#096a67!important;border-color:#62ded0!important}
 #card .leadStatusButtons #messageStatusBtn[aria-pressed="true"]::after{content:'\2713';position:absolute;top:3px;right:5px;font-size:10px;line-height:1;font-weight:900;color:#fff}
+
+.bannerActions{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.bannerActions .bannerSync{min-height:34px;padding:4px 8px;border-radius:10px;font-size:12px;white-space:nowrap}
+.bannerActions .bannerSync:disabled{opacity:.45}
+.appShell>header>div:first-child{min-width:0}
+.appMeta{flex-wrap:wrap;gap:2px 6px}
+.positionBtn{min-width:0}
+.positionBtn .positionWorksheet{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;text-align:left;color:var(--muted)}
+.positionBtn #counter{flex:0 0 auto;max-width:70%;overflow-wrap:anywhere}
+.positionBtn>span{flex:none}
