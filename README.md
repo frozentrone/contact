@@ -1,3 +1,9 @@
+## Contact Caller PWA v2.11.15
+
+- Removes WhatsApp (device default) from the composer and from message routing. Android still offers SMS, WhatsApp Personal and WhatsApp Business. Elsewhere, use Copy draft for WhatsApp or explicitly choose SMS. No external app opens until Open selected app is tapped.
+- The picker retains visible text labels; no logo files are included.
+- Deploy app.js, index.html, sw.js and version.json together over v2.11.14. Keep working config.js and existing styles.css. Verify the Android destinations and the copy-only WhatsApp path on non-Android. Check the installed version and Back behaviour.
+
 ## Contact Caller PWA v2.11.14
 
 - Route in-app dialogs through a single browser-history handler. Back dismisses a dialog without undoing filter selections, and closing through the UI cleans up its history entry. Root Back offers Stay, Sync & exit, and Exit without syncing. Sync & exit checks the current workbook queue after sync; incomplete sync keeps the app open.
