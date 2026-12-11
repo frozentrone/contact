@@ -1,3 +1,7 @@
+## Contact Caller PWA v2.11.9
+
+Removes the composer checkbox and helper text. Copy draft, manual sending and the Do not contact block remain. Deploy app.js, index.html, sw.js and version.json together; retain your working config.js and styles.css.
+
 ## Contact Caller PWA v2.11.8
 
 Adds three editable Penang property-owner introductions in English and Mandarin, shared by SMS and WhatsApp. Existing non-blank templates are preserved. Empty slots show starter wording on upgrade until preferences are saved; after saving, cleared slots stay blank. Previous channel-specific wording is still available for import into an empty or unchanged starter slot.
