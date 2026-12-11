@@ -1,3 +1,13 @@
+## Contact Caller PWA v2.11.18
+
+- A Not messaged / Messaged toggle sits beside Leads. It can be changed only on eligible No answer contacts and reuses the existing Message follow-up column. Blank means Not messaged; existing Messaged values are preserved. Merely opening a draft does not mark it.
+- Calls offers No answer, No answer / Not messaged and No answer / Messaged. Both follow-up views refresh after a toggle. The unmessaged list excludes Do not contact and suppressed duplicate records, as before.
+- Repeated pending toggles for the same row replace that field's pending write, without changing the sync engine.
+
+### Deploy and verify
+
+Replace app.js, index.html, styles.css, sw.js and version.json from the archive. Keep working config.js. On a workbook copy, toggle a No answer contact twice before syncing and verify the final state after reload. Verify the two follow-up filters, a disabled toggle on Answered, and Back in the installed PWA.
+
 ## Contact Caller PWA v2.11.17
 
 - Retires Deal completed as a selectable lead status and filter. Removes the Completed card and Completion rate. Existing values remain readable on contact badges and in history; no bulk migration or reset is performed.

@@ -231,6 +231,13 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 
 #exitDialog .inline{flex-wrap:wrap}
 
-#messageFollowUp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
-#messageFollowUpLabel{font-weight:650}
-#messageFollowUp [id=messageFollowUpHint]:empty{display:none}
+
+/* Keep the message toggle next to Leads, including on narrow screens. */
+.positionBar:has(#messageStatusBtn){grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 44px!important}
+.positionBar #messageStatusBtn{min-width:0;padding-inline:6px;white-space:normal;overflow-wrap:anywhere}
+#messageStatusBtn[aria-pressed="true"]{background:var(--cyan);color:#06131f}
+@media(max-width:620px){
+ .positionBar:has(#messageStatusBtn){grid-template-columns:repeat(3,minmax(0,1fr)) 44px!important}
+ .positionBar:has(#messageStatusBtn) #positionBtn{grid-column:1/-1}
+ .positionBar:has(#messageStatusBtn) :is(#outcomeMainBtn,#statusMainBtn,#messageStatusBtn,#searchMainBtn){grid-column:auto;min-width:0}
+}
