@@ -1,3 +1,23 @@
+## Contact Caller PWA v2.11.8
+
+Adds three editable Penang property-owner introductions in English and Mandarin, shared by SMS and WhatsApp. Existing non-blank templates are preserved. Empty slots show starter wording on upgrade until preferences are saved; after saving, cleared slots stay blank. Previous channel-specific wording is still available for import into an empty or unchanged starter slot.
+
+Deploy app.js, index.html, sw.js and version.json together. Keep working config.js and current styles.css from v2.11.7. Check version and open Settings > Message templates. Verify existing text remains, starters can be replaced or cleared, and the saved wording appears in both channels. The rest of the composer, Sheets and sync logic is unchanged.
+
+## Contact Caller PWA v2.11.7
+
+- Shared editable SMS/WhatsApp composer and three bilingual template slots. English and Mandarin are independently authored. Empty language shows a blank draft. Try another wording rotates through distinct rendered drafts; Undo restores the previous exact text and language.
+- Settings > Message templates: assign any legacy SMS/WhatsApp wording to an empty language slot and Save preferences. The old settings are retained separately. Fresh installations start with empty slots.
+- Android WhatsApp Personal and Business use targeted app links with no automatic alternative. The device-default route is an explicit choice. If handoff fails use Copy draft and open the intended app manually. Confirm contact permission per composer/channel; Do not contact blocks opening the composer.
+- Does not send messages or confirm delivery. No changes to sheet layout, phone highlights, call handling, queue logic or sync. Composer continues to record an Opened activity on attempted handoff.
+
+### Deploy and verify
+
+1. Back up deployment. Replace app.js, index.html, styles.css, sw.js and version.json together. Keep working config.js. Manifest, icons and offline page are unchanged.
+2. Check upgrade to v2.11.7 and preservation of both legacy drafts. Set bilingual variants in Settings, save and reopen. Verify language toggle, no-repeat wording, Undo, empty-language handling and unchanged draft on channel switch.
+3. Test on an installed Android PWA with both WhatsApp apps. Use a consenting test contact; confirm correct recipient and draft in SMS, Personal and Business without sending. Test missing app, device-default and Copy draft. Verify Do not contact and unchecked permission block opening.
+4. On a workbook copy, check status colours and phone highlights still work. Check offline template editing and existing offline app behaviour.
+
 ## Contact Caller PWA v2.11.6
 
 - On online Load contacts, adds amber fill to every instance of a duplicate phone number across contact rows and recognised phone columns, using the existing app number normalisation. Repetition only within one row does not count.
