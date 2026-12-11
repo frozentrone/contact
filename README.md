@@ -1,3 +1,9 @@
+## Contact Caller PWA v2.11.11
+
+- All 11 in-app HTML dialogs now have one sticky top-right close button. This does not alter native browser prompts. Existing save, cancel, reset and filter actions are retained.
+- The message composer uses single-choice buttons for English / 中文 and for the opening channel. The channel group wraps, with extra vertical spacing. Choosing a channel keeps the draft and does not launch anything. Android-only choices remain hidden on other platforms.
+- Deploy app.js, index.html, styles.css, sw.js and version.json together; retain the deployed config.js. Verify version, scroll the menu and close from the bottom, and check composer selection, Undo and unchanged draft on channel switch. Confirm opening an external app still requires an explicit tap.
+
 ## Contact Caller PWA v2.11.10
 
 - About is last in the menu. Added spacing above Message templates.

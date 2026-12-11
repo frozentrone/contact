@@ -1,5 +1,5 @@
-const CACHE='contact-caller-v2.11.10';
-const ASSETS=['./','index.html','styles.css?v=2.11.10','app.js?v=2.11.10','manifest.webmanifest?v=2.11.10','offline.html','icon-192.png','icon-512.png'];
+const CACHE='contact-caller-v2.11.11';
+const ASSETS=['./','index.html','styles.css?v=2.11.11','app.js?v=2.11.11','manifest.webmanifest?v=2.11.11','offline.html','icon-192.png','icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);for(const asset of ASSETS){try{await cache.add(asset)}catch(error){console.warn('Optional cache asset failed',asset,error)}}await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith('contact-caller-v')&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;const url=new URL(event.request.url);if(url.origin!==location.origin)return;event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(event.request,{cache:url.pathname.endsWith('/version.json')?'no-store':'default'});if(response.ok)await cache.put(event.request,response.clone());return response}catch(error){return(await cache.match(event.request))||(await cache.match('offline.html'))}})())});
