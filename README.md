@@ -1,3 +1,8 @@
+## Contact Caller PWA v2.11.13
+
+- Swaps the main filter buttons: Calls, Leads, Search. Filter behaviour is unchanged.
+- Deploy app.js, index.html, sw.js and version.json together. Keep working config.js and existing styles.css. Verify the installed version and open both filters.
+
 ## Contact Caller PWA v2.11.12
 
 - Call Outcome and Lead Status share one filter-card layout. Each selected card shows a single tick; cards remain readable and the dialogs stay open until dismissed.
