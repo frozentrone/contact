@@ -1,3 +1,19 @@
+## Contact Caller PWA v2.11.17
+
+- Retires Deal completed as a selectable lead status and filter. Removes the Completed card and Completion rate. Existing values remain readable on contact badges and in history; no bulk migration or reset is performed.
+- Deploy app.js, index.html, sw.js and version.json together over v2.11.16. Keep working config.js and styles.css. Verify the version and check a previously completed contact on a workbook copy, the Lead Status summary, the message follow-up filter and Back handling.
+
+## Contact Caller PWA v2.11.16
+
+- Retires Viewing arranged, Negotiating and Appointed agent from selectable statuses and filters. Existing saved values remain readable on contact badges and in history.
+- For No answer, manually choose Mark as messaged after sending. Opening an external draft does not mark it. This is a contact-level flag, so it is retained on a later missed call; the Call Outcome and Lead Status fields are not updated by this action. Clear all statuses clears it along with the existing reset fields.
+- Calls > No answer / Not messaged finds unanswered contacts still eligible for message follow-up. Do not contact and suppressed duplicate records are excluded from this follow-up filter.
+- On the first online Load contacts, approve adding the Message follow-up worksheet column. If pending edits cause an old local copy to load, sync them and load online again before using the new field.
+
+### Deploy and verify
+
+Replace app.js, index.html, styles.css, sw.js and version.json together. Keep working config.js. Try on a workbook copy first. Mark a No answer contact as messaged and check the unmessaged filter, unchanged call outcome, and persistence after sync and reload. Verify the installed version, existing legacy labels, and Back behaviour.
+
 ## Contact Caller PWA v2.11.15
 
 - Removes WhatsApp (device default) from the composer and from message routing. Android still offers SMS, WhatsApp Personal and WhatsApp Business. Elsewhere, use Copy draft for WhatsApp or explicitly choose SMS. No external app opens until Open selected app is tapped.
