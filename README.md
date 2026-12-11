@@ -1,3 +1,9 @@
+## Contact Caller PWA v2.11.19
+
+Moves the message status toggle below Remark, immediately after Not interested, using the same icon-and-label lead action layout. The top bar again has Calls, Leads and Search. Message eligibility, saved flags, follow-up filters, sync and Back behavior are unchanged.
+
+Deploy app.js, index.html, styles.css, sw.js and version.json together over v2.11.18. Keep your working config.js. Check the three action buttons in the installed app, then verify No answer enables the toggle and Answered enables the lead choices instead.
+
 ## Contact Caller PWA v2.11.18
 
 - A Not messaged / Messaged toggle sits beside Leads. It can be changed only on eligible No answer contacts and reuses the existing Message follow-up column. Blank means Not messaged; existing Messaged values are preserved. Merely opening a draft does not mark it.

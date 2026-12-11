@@ -232,12 +232,8 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 #exitDialog .inline{flex-wrap:wrap}
 
 
-/* Keep the message toggle next to Leads, including on narrow screens. */
-.positionBar:has(#messageStatusBtn){grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 44px!important}
-.positionBar #messageStatusBtn{min-width:0;padding-inline:6px;white-space:normal;overflow-wrap:anywhere}
-#messageStatusBtn[aria-pressed="true"]{background:var(--cyan);color:#06131f}
-@media(max-width:620px){
- .positionBar:has(#messageStatusBtn){grid-template-columns:repeat(3,minmax(0,1fr)) 44px!important}
- .positionBar:has(#messageStatusBtn) #positionBtn{grid-column:1/-1}
- .positionBar:has(#messageStatusBtn) :is(#outcomeMainBtn,#statusMainBtn,#messageStatusBtn,#searchMainBtn){grid-column:auto;min-width:0}
-}
+/* Message follow-up shares the lead action grid, not its enable rule. */
+#card .leadStatusButtons{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#card .leadStatusButtons #messageStatusBtn{background:#203953!important;border-color:#56809f!important;color:#fff!important}
+#card .leadStatusButtons #messageStatusBtn[aria-pressed="true"]{background:#096a67!important;border-color:#62ded0!important}
+#card .leadStatusButtons #messageStatusBtn[aria-pressed="true"]::after{content:'\2713';position:absolute;top:3px;right:5px;font-size:10px;line-height:1;font-weight:900;color:#fff}
