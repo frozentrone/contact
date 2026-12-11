@@ -217,3 +217,14 @@ input,select,textarea,button{font-size:max(16px,1em)}
 dialog .appStickyDialogHead{position:sticky;top:0;z-index:5;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:4px 0 10px;background:var(--panel);box-shadow:0 -16px 0 var(--panel)}
 dialog .appStickyDialogHead h2{min-width:0;overflow-wrap:anywhere;margin:0}
 dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px;min-height:44px;margin:0;padding:0;line-height:1}
+
+/* Shared Lead Status and Call Outcome filter cards. */
+.statusDialog .statsFilterSection h3{margin:0 0 9px}
+.statusDialog .statsFilterSection .statsFilterGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+.statusDialog .statsFilterGrid .statsFilterCard{position:relative;min-width:0;min-height:68px;padding:10px 7px;background:#17243a;border-width:1px;border-radius:10px;overflow-wrap:anywhere}
+.statusDialog .statsFilterGrid .statsFilterCard strong{font-size:21px;line-height:1.15}
+.statusDialog .statsFilterGrid .statsFilterCard span{font-size:11px;line-height:1.2}
+.statusDialog .statsFilterGrid .statsFilterCard.selectedFilter{outline:2px solid var(--cyan);outline-offset:1px;background:#20354e}
+.statusDialog .statsFilterGrid .statsFilterCard.selectedFilter::after{content:'\2713';position:absolute;top:4px;right:6px;color:var(--cyan);font-weight:900;font-size:14px;pointer-events:none}
+.statusDialog .statsFilterGrid .statsFilterCard:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-width:430px){.statusDialog .statsFilterSection .statsFilterGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}

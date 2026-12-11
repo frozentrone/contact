@@ -1,3 +1,13 @@
+## Contact Caller PWA v2.11.12
+
+- Call Outcome and Lead Status share one filter-card layout. Each selected card shows a single tick; cards remain readable and the dialogs stay open until dismissed.
+- Removed the duplicate Call Outcome filter grid and the Lead Status summary Clear filters button. All leads and All outcomes reset only their respective filter. The search panel's separate clear action remains.
+- Progress, count and summary calculations are unchanged.
+
+### Deploy and verify
+
+Replace app.js, index.html, styles.css, sw.js and version.json together. Keep working config.js. Check that both panels show the same card layout on a narrow screen, each has one active tick, selections leave the dialog open, and each All card resets only its own filter. Check the installed PWA updates to v2.11.12 and opens offline as before.
+
 ## Contact Caller PWA v2.11.11
 
 - All 11 in-app HTML dialogs now have one sticky top-right close button. This does not alter native browser prompts. Existing save, cancel, reset and filter actions are retained.
