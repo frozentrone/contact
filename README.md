@@ -1,3 +1,9 @@
+## Contact Caller PWA v2.11.14
+
+- Route in-app dialogs through a single browser-history handler. Back dismisses a dialog without undoing filter selections, and closing through the UI cleans up its history entry. Root Back offers Stay, Sync & exit, and Exit without syncing. Sync & exit checks the current workbook queue after sync; incomplete sync keeps the app open.
+- An installed PWA may have no prior page. If it cannot leave via history, the app releases its guard so Android Back or Home can leave. Platform Back delivery is browser-dependent; native prompts are not controlled by the app.
+- Deploy app.js, index.html, styles.css, sw.js and version.json together. Retain working config.js. Test installed on Samsung Internet and Brave/Chrome: filters, nested dialogs, repeated close/reopen, Back from the root, and offline or failed sync. Use a workbook copy for the first sync test.
+
 ## Contact Caller PWA v2.11.13
 
 - Swaps the main filter buttons: Calls, Leads, Search. Filter behaviour is unchanged.

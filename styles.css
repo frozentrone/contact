@@ -228,3 +228,5 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 .statusDialog .statsFilterGrid .statsFilterCard.selectedFilter::after{content:'\2713';position:absolute;top:4px;right:6px;color:var(--cyan);font-weight:900;font-size:14px;pointer-events:none}
 .statusDialog .statsFilterGrid .statsFilterCard:focus-visible{outline:2px solid white;outline-offset:2px}
 @media(max-width:430px){.statusDialog .statsFilterSection .statsFilterGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#exitDialog .inline{flex-wrap:wrap}
