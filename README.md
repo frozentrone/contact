@@ -1,3 +1,10 @@
+## Contact Caller 3.0.4
+
+- Answered no longer automatically saves Not interested. Choose the lead status explicitly. Existing worksheet values are not rewritten.
+- The contact activity view hides the old automatic default and outcome-driven lead reset entries, while preserving the original log rows and showing calls and manual choices. The existing outcome-driven lead reset rule itself is unchanged.
+- Changing Messaged or Not messaged logs the manual choice. Selecting the current choice does not create an entry. Opening a message draft is not confirmation of sending.
+- Deploy app.js, index.html, sw.js and version.json together. Keep config.js and styles.css.
+
 ## Contact Caller 3.0.3
 
 - Separate Not messaged and Messaged buttons. For eligible No answer contacts, Not messaged is selected unless a flag is saved. Selecting the current value does not queue a write.
