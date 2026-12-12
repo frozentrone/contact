@@ -234,9 +234,6 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 
 /* Message follow-up shares the lead action grid, not its enable rule. */
 #card .leadStatusButtons{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-#card .leadStatusButtons #messageStatusBtn{background:#203953!important;border-color:#56809f!important;color:#fff!important}
-#card .leadStatusButtons #messageStatusBtn[aria-pressed="true"]{background:#096a67!important;border-color:#62ded0!important}
-#card .leadStatusButtons #messageStatusBtn[aria-pressed="true"]::after{content:'\2713';position:absolute;top:3px;right:5px;font-size:10px;line-height:1;font-weight:900;color:#fff}
 
 .bannerActions{display:flex;gap:6px;align-items:center;flex:0 0 auto}
 .bannerActions .bannerSync{min-height:34px;padding:4px 8px;border-radius:10px;font-size:12px;white-space:nowrap}
@@ -260,3 +257,9 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 @media(max-width:620px){.positionBar .worksheetPosition{grid-column:1/-1}}
 
 #exitMessage:empty{display:none}
+
+#card .leadStatusButtons{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#card .leadStatusButtons .messageChoice{background:#203953!important;border-color:#56809f!important;color:#fff!important}
+#card .leadStatusButtons .messageChoice[aria-pressed="true"]{background:#096a67!important;border-color:#62ded0!important}
+#card .leadStatusButtons .messageChoice[aria-pressed="true"]::after{content:'\2713';position:absolute;top:3px;right:5px;font-size:10px;line-height:1;font-weight:900;color:#fff}
+@media(max-width:420px){#card .leadStatusButtons{grid-template-columns:repeat(2,minmax(0,1fr))!important}}

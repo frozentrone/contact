@@ -1,3 +1,10 @@
+## Contact Caller 3.0.3
+
+- Separate Not messaged and Messaged buttons. For eligible No answer contacts, Not messaged is selected unless a flag is saved. Selecting the current value does not queue a write.
+- Recording Answered for a New lead saves Not interested. Existing statuses are not overwritten by this default; opening the worksheet does not apply it retroactively.
+- Removes the legacy blocked status from active filters and summary. Existing worksheet values and history are not bulk rewritten; the messaging block still applies to existing entries.
+- Deploy app.js, index.html, styles.css, sw.js and version.json together. Keep config.js. Verify both button pairs, a previously blocked record, sync/reload and Back in the installed app on a test workbook.
+
 ## Contact Caller 3.0.2
 
 - Exit offers Stay and Exit when no worksheet is loaded or the loaded workbook has no pending writes or unsaved remark. With changes, Sync & exit and Exit without syncing remain available.
@@ -40,7 +47,6 @@ Deploy app.js, index.html, styles.css, sw.js and version.json together over v2.1
 ## Contact Caller PWA v2.11.18
 
 - A Not messaged / Messaged toggle sits beside Leads. It can be changed only on eligible No answer contacts and reuses the existing Message follow-up column. Blank means Not messaged; existing Messaged values are preserved. Merely opening a draft does not mark it.
-- Calls offers No answer, No answer / Not messaged and No answer / Messaged. Both follow-up views refresh after a toggle. The unmessaged list excludes Do not contact and suppressed duplicate records, as before.
 - Repeated pending toggles for the same row replace that field's pending write, without changing the sync engine.
 
 ### Deploy and verify
@@ -56,7 +62,6 @@ Replace app.js, index.html, styles.css, sw.js and version.json from the archive.
 
 - Retires Viewing arranged, Negotiating and Appointed agent from selectable statuses and filters. Existing saved values remain readable on contact badges and in history.
 - For No answer, manually choose Mark as messaged after sending. Opening an external draft does not mark it. This is a contact-level flag, so it is retained on a later missed call; the Call Outcome and Lead Status fields are not updated by this action. Clear all statuses clears it along with the existing reset fields.
-- Calls > No answer / Not messaged finds unanswered contacts still eligible for message follow-up. Do not contact and suppressed duplicate records are excluded from this follow-up filter.
 - On the first online Load contacts, approve adding the Message follow-up worksheet column. If pending edits cause an old local copy to load, sync them and load online again before using the new field.
 
 ### Deploy and verify
@@ -100,7 +105,6 @@ Replace app.js, index.html, styles.css, sw.js and version.json together. Keep wo
 
 - About is last in the menu. Added spacing above Message templates.
 - Startup filters are All leads and All outcomes. Selecting a filter keeps its panel open. Performance cards show only one selection tick.
-- Changing Answered to another call outcome resets Lead Status to New unless it is Do not contact. A reset is recorded in lead history.
 - Clear this contact's activity log deletes matching Contact ID rows in both log tabs, after confirmation, online only, with no pending writes. The main contact sheet is not edited by this action.
 
 ### Deploy and verify
@@ -109,7 +113,6 @@ Replace app.js, index.html, styles.css, sw.js and version.json together. Keep wo
 
 ## Contact Caller PWA v2.11.9
 
-Removes the composer checkbox and helper text. Copy draft, manual sending and the Do not contact block remain. Deploy app.js, index.html, sw.js and version.json together; retain your working config.js and styles.css.
 
 ## Contact Caller PWA v2.11.8
 
@@ -121,14 +124,12 @@ Deploy app.js, index.html, sw.js and version.json together. Keep working config.
 
 - Shared editable SMS/WhatsApp composer and three bilingual template slots. English and Mandarin are independently authored. Empty language shows a blank draft. Try another wording rotates through distinct rendered drafts; Undo restores the previous exact text and language.
 - Settings > Message templates: assign any legacy SMS/WhatsApp wording to an empty language slot and Save preferences. The old settings are retained separately. Fresh installations start with empty slots.
-- Android WhatsApp Personal and Business use targeted app links with no automatic alternative. The device-default route is an explicit choice. If handoff fails use Copy draft and open the intended app manually. Confirm contact permission per composer/channel; Do not contact blocks opening the composer.
 - Does not send messages or confirm delivery. No changes to sheet layout, phone highlights, call handling, queue logic or sync. Composer continues to record an Opened activity on attempted handoff.
 
 ### Deploy and verify
 
 1. Back up deployment. Replace app.js, index.html, styles.css, sw.js and version.json together. Keep working config.js. Manifest, icons and offline page are unchanged.
 2. Check upgrade to v2.11.7 and preservation of both legacy drafts. Set bilingual variants in Settings, save and reopen. Verify language toggle, no-repeat wording, Undo, empty-language handling and unchanged draft on channel switch.
-3. Test on an installed Android PWA with both WhatsApp apps. Use a consenting test contact; confirm correct recipient and draft in SMS, Personal and Business without sending. Test missing app, device-default and Copy draft. Verify Do not contact and unchecked permission block opening.
 4. On a workbook copy, check status colours and phone highlights still work. Check offline template editing and existing offline app behaviour.
 
 ## Contact Caller PWA v2.11.6
