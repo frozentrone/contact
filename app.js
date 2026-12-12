@@ -1,4 +1,4 @@
-'use strict';const APP_VERSION='3.0.0';
+'use strict';const APP_VERSION='3.0.2';
 const INTERNAL_LOG_TABS = new Set(['PWA_Call_Log', 'PWA_Lead_Status_Log']);
 const $=s=>document.querySelector(s),CFG=window.CONTACT_CALLER_CONFIG||{},SCOPE='https://www.googleapis.com/auth/drive.file',MIME='application/vnd.google-apps.spreadsheet';const REQUIRED=['Contact ID','Remark','Last Call Attempt','Last Call Outcome','Attempt Count','Next Follow-up','Last Updated','Call Outcome','Lead Status'];const A={name:['customer name','customer','name','full name','contact name','client name','client'],phone:['phone number','phone','telephone','tel','mobile','mobile number','contact number','handphone','whatsapp'],remark:['remark','remarks','notes','comment','comments','call notes'],address:['address','location','area','town','city']};let worksheetSwitchBusy=false,manualSyncBusy=false,tokenClient,token='',pickerReady=false,googleReady=false,lastAuthError='',book=null,tab=null,headers=[],hr=0,cols={},contacts=[],view=[],idx=0,sessionQueueFrozen=false,statusFilter='All leads',outcomeFilter='All outcomes',activity=[],historyOpen=false,history=[],historyId='',pinnedContact=null,historyRequestId=0,callSaveBusy=false,leadSaveBusy=false,animating=false,timer=0,pointer=null,startX=0,waitingWorker=null,exitArmed=false,exitInProgress=false,exitPromptOpen=false,localHistoryReady=false,localCallRows=[],localLeadRows=[],snapshotTimer=0,syncingLocal=false,remoteSyncActive=false,autosyncTimer=0,autosyncRunning=false,batchPhoneCandidates=[],duplicateGroups=new Map(),activeDuplicateSignature='';const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),sheet=s=>`'${String(s).replaceAll("'","''")}'`,a1=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};const pref=()=>({country:localStorage.country||'60',agentName:localStorage.agentName||'',businessName:localStorage.businessName||'',area:localStorage.serviceArea||'',agentPhone:localStorage.agentPhone||''});function toast(m){let e=$('#toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2800)}function state(m){$('#syncState').textContent=m;updateBannerSync()}async function loadVisibleVersion(){let version=APP_VERSION;try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.version)version=String(j.version)}}catch{}$('#versionLabel').textContent='v'+version;$('#menuVersionLabel').textContent='v'+version;document.title='Contact Caller v'+version}function diagnostic(message,error=''){lastAuthError=error||'';const keyReady=Boolean(CFG.GOOGLE_API_KEY&&!String(CFG.GOOGLE_API_KEY).includes('PASTE_'));const client=String(CFG.GOOGLE_CLIENT_ID||'');const lines=[message,`Origin: ${location.origin}`,`OAuth client: ${client?client.slice(0,12)+'…'+client.slice(-20):'missing'}`,`Picker API key: ${keyReady?'configured':'missing or placeholder'}`,`Google Identity: ${window.google?.accounts?.oauth2?'loaded':'not loaded'}`,`Google Picker: ${pickerReady?'ready':window.gapi?'loading':'not loaded'}`];if(error)lines.push(`Error: ${error}`);$('#authDiagnosticText').textContent=lines.join('\n');if(error)$('#authDiagnostics').open=true}
 function waitFor(check,eventName,errorName,timeout=15000){if(check())return Promise.resolve();return new Promise((resolve,reject)=>{let done=false;const finish=(ok,message)=>{if(done)return;done=true;clearTimeout(timer);window.removeEventListener(eventName,onReady);window.removeEventListener(errorName,onError);ok?resolve():reject(Error(message))};const onReady=()=>check()?finish(true):setTimeout(()=>check()&&finish(true),0);const onError=()=>finish(false,`${eventName} script failed to load`);window.addEventListener(eventName,onReady,{once:true});window.addEventListener(errorName,onError,{once:true});const timer=setTimeout(()=>check()?finish(true):finish(false,`${eventName} timed out`),timeout)})}
@@ -441,11 +441,35 @@ function setExitBusy(busy){
  exitBusy=busy;for(const id of ['#exitBtn','#exitSyncBtn','#stayBtn','#exitAnywayBtn'])$(id).disabled=busy;
  $('#exitCloseBtn').disabled=busy;
 }
-function showExitDialog(){
+let exitPromptSequence=0,exitPromptChecking=false;
+function exitWorksheetLoaded(){return Boolean(workbookKey()&&!$('#appPanel').classList.contains('hidden'))}
+function setExitPromptOptions(hasChanges,message){
+ $('#exitSyncBtn').classList.toggle('hidden',!hasChanges);
+ $('#exitBtn').textContent=hasChanges?'Exit without syncing':'Exit';
+ $('#exitMessage').textContent=message;
+}
+async function showExitDialog(){
  const d=$('#exitDialog');if(d.open)return;
+ const sequence=++exitPromptSequence,loaded=exitWorksheetLoaded(),source=workbookKey();
+ exitPromptChecking=loaded;
  exitForceMode=null;setExitBusy(false);$('#exitAnywayBtn').classList.add('hidden');
- $('#exitMessage').textContent='Sync pending changes to Google Sheets, or keep them on this device and exit.';
+ setExitPromptOptions(false,loaded?'Checking for pending changes...':'');
+ $('#exitBtn').disabled=loaded;
  openAppDialog(d);
+ if(!loaded)return;
+ const isCurrent=()=>sequence===exitPromptSequence&&(d.open||backDeferred.includes(d));
+ try{
+  const c=current(),draft=Boolean(c&&$('#remark').value.trim()!==String(c.savedRemark??''));
+  const pending=draft?[]:await pendingForWorkbook();
+  if(!isCurrent())return;
+  if(workbookKey()!==source||!exitWorksheetLoaded()){setExitPromptOptions(false,'');return}
+  const hasChanges=draft||pending.length>0;
+  setExitPromptOptions(hasChanges,hasChanges?'Sync pending changes to Google Sheets, or keep them on this device and exit.':'');
+ }catch(error){
+  if(isCurrent())setExitPromptOptions(false,'Could not check for pending changes. Exiting will not clear local data.');
+ }finally{
+  if(sequence===exitPromptSequence){exitPromptChecking=false;$('#exitBtn').disabled=false}
+ }
 }
 function stayInApp(){if(exitBusy)return;const d=$('#exitDialog');if(d.open)d.close('cancel')}
 async function saveRemarkForExit(){
@@ -466,16 +490,16 @@ function finishAppExit(){
  else{if(depth)browserHistory.go(-depth);toast('Ready to exit. Use Android Back again or Home to leave.')}
 }
 async function confirmAppExit(mode){
- if(exitBusy)return;
+ if(exitBusy||exitPromptChecking||(mode==='sync'&&(!exitWorksheetLoaded()||$('#exitSyncBtn').classList.contains('hidden'))))return;
  setExitBusy(true);exitForceMode=null;$('#exitAnywayBtn').classList.add('hidden');
  const msg=$('#exitMessage'),source=book?.id;
  try{
-  if(mode==='force'){finishAppExit();return}
+  if(mode==='force'||(mode==='local'&&!exitWorksheetLoaded())){finishAppExit();return}
   if(syncingLocal||autosyncRunning||remoteSyncActive||callSaveBusy||leadSaveBusy||contactHistoryClearBusy||messageFollowUpBusy)throw Error('A save or sync is running. Stay in the app and try again when it finishes.');
   msg.textContent='Saving the current remark locally...';
   if(!await saveRemarkForExit()){
    if(mode==='local'){exitForceMode='force';$('#exitAnywayBtn').classList.remove('hidden')}
-   throw Error('The current remark could not be saved. Stay and retry, or choose Exit without syncing to review your options.');
+   throw Error('The current remark could not be saved. Stay and retry, or choose Exit anyway if you do not need this remark.');
   }
   if(mode==='sync'){
    if(!navigator.onLine)throw Error('You are offline. Changes remain queued on this device.');

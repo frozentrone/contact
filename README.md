@@ -1,3 +1,14 @@
+## Contact Caller 3.0.2
+
+- Exit offers Stay and Exit when no worksheet is loaded or the loaded workbook has no pending writes or unsaved remark. With changes, Sync & exit and Exit without syncing remain available.
+- Back navigation and the sync engine are unchanged. Upgrade from 3.0.1 by deploying app.js, index.html, styles.css, sw.js and version.json together. Keep the deployed config.js.
+- In the installed PWA, verify Back on the connection screen, on a clean worksheet, and with an unsaved remark or queued edit.
+
+## Contact Caller 3.0.1
+
+- Worksheet name and contact counter share the available space equally and use identical label typography and button height. Long names truncate with an ellipsis. Worksheet switching and Go to contact are unchanged.
+- Upgrade from 3.0.0: deploy app.js, index.html, styles.css, sw.js and version.json together. Keep the deployed config.js. Check equal widths on a phone, a long worksheet name, both button actions, and Android Back in the installed PWA.
+
 ## Contact Caller 3.0 (3.0.0)
 
 - The larger worksheet name next to the contact counter opens a picker for other visible tabs in the same spreadsheet. The counter still opens Go to contact.
