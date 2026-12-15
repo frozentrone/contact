@@ -277,3 +277,5 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 #card .remarkBox textarea#remark{grid-column:1/-1;height:var(--rh,60px)!important;min-height:60px!important;padding:8px 10px!important;line-height:20px!important;resize:none!important;overflow-y:auto}
 #card .remarkBox #saveRemarkBtn{grid-column:2;grid-row:2;position:static!important;justify-self:end}
 #card .remarkBox #remarkState{grid-column:1;grid-row:2;position:static!important;overflow-wrap:anywhere}
+
+#mappingAddress{max-height:32dvh;overflow:auto}#mappingAddress label{display:flex;gap:8px;align-items:center;min-height:36px;overflow-wrap:anywhere}#mappingAddress input{width:auto;flex:none}

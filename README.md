@@ -1,3 +1,8 @@
+## Contact Caller 3.0.9
+
+- Map multiple address columns in worksheet order. Blank and repeated whole components omitted. Combined address appears in card and Map search; original cells unchanged. Existing mappings retain their single address until edited through Menu > Map columns.
+- Sync pending edits, then replace app.js, index.html, styles.css, sw.js and version.json; keep config.js. Test multi-address mapping, sync and Back on a workbook copy.
+
 ## 3.0.8
 Primary phone column in mapping; fallback in worksheet order; primary-only duplicates; batch scans retained source cells; WhatsApp username above actions. Sync pending edits before online reload to confirm mapping.
 
