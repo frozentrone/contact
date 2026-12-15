@@ -1,3 +1,16 @@
+## Contact Caller 3.0.6
+
+- On first online load, map header row, Name, optional Address and one or more Phone columns. Preview up to three contacts. Menu > Map columns changes the mapping after queued edits are synced.
+- Original phone columns and labels stay in place. Corrections write only to the chosen source cell as text. WhatsApp Username is a separate worksheet field: record it manually for the contact while viewing the relevant number. No lookup or username chat links.
+- Deploy app.js, index.html, styles.css, sw.js and version.json together over 3.0.5. Keep the deployed config.js. Sync existing edits before upgrading or rearranging columns in Sheets. Verify first load, worksheet switching, phone selection, username save and reload, reconnect sync and Android Back on a workbook copy.
+
+## Contact Caller 3.0.5
+
+- Autosync keeps its configured interval. A Google 401 pauses uploads, preserves pending writes, and offers Reconnect & sync with a pending count. No automatic sign-in popup. Other errors retain their own messages.
+- Reconnect & sync resumes the existing spreadsheet queue without loading a different worksheet or moving the current contact. Closing Google sign-in leaves pending changes local.
+- Normal contact edits and activity writes can enter the local queue without a token. The browser remains the only copy until Sheets accepts the writes.
+- Deploy app.js, index.html, sw.js and version.json together. Keep config.js and styles.css. On a test workbook verify expiry, cancellation, offline edits, reconnection, and Back in the installed app.
+
 ## Contact Caller 3.0.4
 
 - Answered no longer automatically saves Not interested. Choose the lead status explicitly. Existing worksheet values are not rewritten.

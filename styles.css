@@ -263,3 +263,8 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 #card .leadStatusButtons .messageChoice[aria-pressed="true"]{background:#096a67!important;border-color:#62ded0!important}
 #card .leadStatusButtons .messageChoice[aria-pressed="true"]::after{content:'\2713';position:absolute;top:3px;right:5px;font-size:10px;line-height:1;font-weight:900;color:#fff}
 @media(max-width:420px){#card .leadStatusButtons{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+#columnMapping fieldset{min-width:0;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+#mappingPhones{max-height:32dvh;overflow:auto}#mappingPhones label{display:flex;gap:8px;align-items:center;min-height:36px;overflow-wrap:anywhere}#mappingPhones input{width:auto;flex:none}
+#mappingPreview{padding-inline-start:22px;overflow-wrap:anywhere}#mappingPreview li{margin-bottom:7px}#mappingError{color:#ff9aaa}#mappingSave:disabled{opacity:.45}
+#phonePickerLabel[hidden],#phoneSelect[hidden]{display:none!important}.waUsernameField{margin:8px 0}.waUsernameRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.waUsernameField small{display:block;margin-top:3px;overflow-wrap:anywhere}
