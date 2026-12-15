@@ -1,3 +1,9 @@
+## Contact Caller 3.0.7
+
+- Compact username editor, contextual status row, growing Remark below statuses.
+- Last WhatsApp destination remembered on explicit app handoff only.
+- Deploy app.js, index.html, styles.css, sw.js and version.json together; keep deployed config.js.
+
 ## Contact Caller 3.0.6
 
 - On first online load, map header row, Name, optional Address and one or more Phone columns. Preview up to three contacts. Menu > Map columns changes the mapping after queued edits are synced.

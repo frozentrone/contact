@@ -268,3 +268,12 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 #mappingPhones{max-height:32dvh;overflow:auto}#mappingPhones label{display:flex;gap:8px;align-items:center;min-height:36px;overflow-wrap:anywhere}#mappingPhones input{width:auto;flex:none}
 #mappingPreview{padding-inline-start:22px;overflow-wrap:anywhere}#mappingPreview li{margin-bottom:7px}#mappingError{color:#ff9aaa}#mappingSave:disabled{opacity:.45}
 #phonePickerLabel[hidden],#phoneSelect[hidden]{display:none!important}.waUsernameField{margin:8px 0}.waUsernameRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.waUsernameField small{display:block;margin-top:3px;overflow-wrap:anywhere}
+
+#card .leadStatusButtonsWrap[hidden],#card .leadStatusButtons button[hidden],#leadStatusButtonHelp{display:none!important}
+#card .leadStatusButtons{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#card #waCompact{display:block;width:100%;min-height:36px;padding:5px 9px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+#waCompactDialog .waUsernameField{border:0;padding:0}
+#card .remarkBox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;min-height:0!important;align-items:center}
+#card .remarkBox textarea#remark{grid-column:1/-1;height:var(--rh,60px)!important;min-height:60px!important;padding:8px 10px!important;line-height:20px!important;resize:none!important;overflow-y:auto}
+#card .remarkBox #saveRemarkBtn{grid-column:2;grid-row:2;position:static!important;justify-self:end}
+#card .remarkBox #remarkState{grid-column:1;grid-row:2;position:static!important;overflow-wrap:anywhere}
