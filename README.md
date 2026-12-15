@@ -1,3 +1,6 @@
+## 3.0.8
+Primary phone column in mapping; fallback in worksheet order; primary-only duplicates; batch scans retained source cells; WhatsApp username above actions. Sync pending edits before online reload to confirm mapping.
+
 ## Contact Caller 3.0.7
 
 - Compact username editor, contextual status row, growing Remark below statuses.
