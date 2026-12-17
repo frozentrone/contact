@@ -1,3 +1,6 @@
+## 3.1.0-beta.3 - TEST COPY ONLY
+Targeted regression fix: blank call outcome equals Not contacted; blank attempt count equals zero; blank lead equals New. Existing queued conflicts are checked again on Sync without clearing IndexedDB. Empty values labelled explicitly; short device identifier. Phone comparisons remain exact to avoid masking real corrections. Resolution actions, independent queue processing and remote timestamps remain outstanding. Do not discard pending edits or clear site data.
+
 ## 3.1.0-beta.2 - TEST COPY ONLY
 Partial conflict guard: checks queued value operations against local snapshot and current remote values; blocks unknown baselines, moved rows and mismatches. Review in Menu > Conflicts, with local queue timestamp, agent/device and unknown remote timestamp. No resolution buttons other than Resolve later yet. Queue stops at conflict; no concurrent-write guarantee. Snapshot baselines can be stale; test only. Shared mappings and remote field timestamps not implemented. Sync beta.1 before upgrade. Deploy app.js, index.html, sw.js, version.json together; retain config.js and styles.css.
 
