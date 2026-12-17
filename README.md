@@ -1,3 +1,6 @@
+## 3.1.0-beta.4 - TEST COPY ONLY
+Adds local/remote/merge resolution for single-cell queued operations, revalidates remote before accepting selection and again before upload for retained local edits. Grouped operations remain blocked. Resolution metadata persists in pending item only, not permanent history. Remote timestamps unknown, no banner count or independent queue processing yet. Remote acceptance reflected after queue drains and pull succeeds. Sync after selection. Do not clear site data. Deploy app.js, index.html, sw.js, version.json together; keep config.js and styles.css.
+
 ## 3.1.0-beta.3 - TEST COPY ONLY
 Targeted regression fix: blank call outcome equals Not contacted; blank attempt count equals zero; blank lead equals New. Existing queued conflicts are checked again on Sync without clearing IndexedDB. Empty values labelled explicitly; short device identifier. Phone comparisons remain exact to avoid masking real corrections. Resolution actions, independent queue processing and remote timestamps remain outstanding. Do not discard pending edits or clear site data.
 
