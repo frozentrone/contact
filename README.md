@@ -1,3 +1,6 @@
+## 3.1.0-beta.5 - TEST COPY ONLY
+Supports remark/Notes conflicts consisting of the remark and its Last Updated metadata. Keep remote drops both queued writes; Keep local and Combine retain metadata and revalidate. Other grouped operations remain pending. Separate local/remote panels; remote field timestamp unknown. Queue still stops at unresolved conflicts to avoid dependent writes. Replace app.js, index.html, styles.css, sw.js, version.json together; retain config.js; do not clear site data.
+
 ## 3.1.0-beta.4 - TEST COPY ONLY
 Adds local/remote/merge resolution for single-cell queued operations, revalidates remote before accepting selection and again before upload for retained local edits. Grouped operations remain blocked. Resolution metadata persists in pending item only, not permanent history. Remote timestamps unknown, no banner count or independent queue processing yet. Remote acceptance reflected after queue drains and pull succeeds. Sync after selection. Do not clear site data. Deploy app.js, index.html, sw.js, version.json together; keep config.js and styles.css.
 

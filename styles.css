@@ -279,3 +279,5 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 #card .remarkBox #remarkState{grid-column:1;grid-row:2;position:static!important;overflow-wrap:anywhere}
 
 #mappingAddress{max-height:32dvh;overflow:auto}#mappingAddress label{display:flex;gap:8px;align-items:center;min-height:36px;overflow-wrap:anywhere}#mappingAddress input{width:auto;flex:none}
+
+#conflictList section{margin:12px 0;padding:12px 0;border-bottom:1px solid #43516a}#conflictList strong{display:block;overflow-wrap:anywhere}.conflictValuePanel{padding:12px;margin:10px 0;border:1px solid #43516a;border-radius:10px}.conflictValuePanel h4,.conflictValuePanel p{margin:4px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}.conflictActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.conflictActions button{min-height:40px;flex:1 1 120px}
