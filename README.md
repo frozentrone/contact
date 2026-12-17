@@ -1,3 +1,6 @@
+## RC3 - test worksheet only
+Activity date is under the Leads filter. Matches contact cards using the existing activity cache, in device local time. Date range intersects other filters. Each card shows the latest matching event. No log or sync format changes. Deploy app.js, index.html, styles.css, sw.js and version.json together. Retain config.js and site data. Keep RC2 as rollback.
+
 ## RC2 - test worksheet only
 Adds a prominent Fallback number badge beside the worksheet column name. Phone selection, duplicate matching and sync are unchanged. Deploy app.js, index.html, styles.css, sw.js and version.json together; retain config.js and site data.
 
