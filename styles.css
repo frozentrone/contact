@@ -285,3 +285,8 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 #bannerConflicts[hidden]{display:none!important}#bannerConflicts{border-color:#e0a84c;color:#ffd18b;white-space:normal}
 
 #conflictList small{display:block;margin:5px 0;overflow-wrap:anywhere}
+
+/* Only automatic fallbacks receive the badge. */
+.phoneSummaryLabels{display:flex;gap:4px 7px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+#phoneFallbackBadge[hidden]{display:none!important}
+#phoneFallbackBadge{display:inline-block;color:#3b2300;background:#ffd27a;border:1px solid #a35a00;border-radius:6px;padding:2px 6px;font-weight:750;font-size:.75rem;line-height:1.3}

@@ -1,3 +1,6 @@
+## RC2 - test worksheet only
+Adds a prominent Fallback number badge beside the worksheet column name. Phone selection, duplicate matching and sync are unchanged. Deploy app.js, index.html, styles.css, sw.js and version.json together; retain config.js and site data.
+
 ## Contact Caller 3.1.0-rc.1 - TEST WORKBOOK ONLY
 Deploy app.js, index.html, sw.js and version.json together. Keep deployed config.js. Do not clear site data or change the hosting origin with pending edits. Keep beta.9 as rollback; do not downgrade while RC1 has pending changes.
 
