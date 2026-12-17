@@ -1,4 +1,4 @@
-'use strict';const APP_VERSION='3.1.0-beta.1';
+'use strict';const APP_VERSION='3.1.0-beta.2';
 const INTERNAL_LOG_TABS = new Set(['PWA_Call_Log', 'PWA_Lead_Status_Log']);
 const $=s=>document.querySelector(s),CFG=window.CONTACT_CALLER_CONFIG||{},SCOPE='https://www.googleapis.com/auth/drive.file',MIME='application/vnd.google-apps.spreadsheet';const REQUIRED=['Contact ID','Remark','Last Call Attempt','Last Call Outcome','Attempt Count','Next Follow-up','Last Updated','Call Outcome','Lead Status','WhatsApp Username'];const A={name:['customer name','customer','name','full name','contact name','client name','client'],phone:['phone number','phone','telephone','tel','mobile','mobile number','contact number','handphone','whatsapp'],remark:['remark','remarks','notes','comment','comments','call notes'],address:['address','location','area','town','city']};let reconnectRequired=false,authInFlight=false,reconnectCount=null,worksheetSwitchBusy=false,manualSyncBusy=false,tokenClient,token='',pickerReady=false,googleReady=false,lastAuthError='',book=null,tab=null,headers=[],hr=0,cols={},contacts=[],view=[],idx=0,sessionQueueFrozen=false,statusFilter='All leads',outcomeFilter='All outcomes',activity=[],historyOpen=false,history=[],historyId='',pinnedContact=null,historyRequestId=0,callSaveBusy=false,leadSaveBusy=false,animating=false,timer=0,pointer=null,startX=0,waitingWorker=null,exitArmed=false,exitInProgress=false,exitPromptOpen=false,localHistoryReady=false,localCallRows=[],localLeadRows=[],snapshotTimer=0,syncingLocal=false,remoteSyncActive=false,autosyncTimer=0,autosyncRunning=false,batchPhoneCandidates=[],duplicateGroups=new Map(),activeDuplicateSignature='';const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),sheet=s=>`'${String(s).replaceAll("'","''")}'`,a1=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};const pref=()=>({country:localStorage.country||'60',agentName:localStorage.agentName||'',businessName:localStorage.businessName||'',area:localStorage.serviceArea||'',agentPhone:localStorage.agentPhone||''});function toast(m){let e=$('#toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2800)}function state(m){$('#syncState').textContent=reconnectRequired&&!authInFlight?'Reconnect to sync'+(reconnectCount===null?'':' · '+reconnectCount+' pending'):m;updateBannerSync()}
 async function refreshReconnectCount(){const source=book?.id;try{const pending=await pendingForWorkbook();if(reconnectRequired&&book?.id===source){reconnectCount=pending.length;state('Reconnect to sync')}}catch{}}
@@ -15,9 +15,38 @@ window.addEventListener('google-gis-ready',()=>initialiseOAuth());window.addEven
 function picker(){if(!token)return auth(picker);if(!CFG.GOOGLE_API_KEY||String(CFG.GOOGLE_API_KEY).includes('PASTE_')){diagnostic('Google sign-in succeeded, but Picker cannot open.','Picker API key is missing from config.js');$('#authDiagnostics').open=true;return}if(!pickerReady){initialisePicker().then(ok=>ok?picker():toast('Google Picker could not load'));return}let v=new google.picker.DocsView(google.picker.ViewId.SPREADSHEETS).setMimeTypes(MIME);new google.picker.PickerBuilder().setAppId(CFG.GOOGLE_PROJECT_NUMBER).setOAuthToken(token).setDeveloperKey(CFG.GOOGLE_API_KEY).addView(v).setOrigin(location.origin).setCallback(async d=>{if(d.action===google.picker.Action.PICKED){let f=d.docs[0];book={id:f.id,name:f.name};tab=null;saveSelection();await listTabs()}}).build().setVisible(true)}function updateSourceDisplay(){const a=$('#activeSpreadsheet'),b=$('#activeWorksheet');if(a)a.textContent=book?.name||'None selected';if(b)b.textContent=tab?.title||'None selected';updatePositionWorksheet();updateBannerSync()}
 function updatePositionWorksheet(){const name=String(tab?.title??''), label=$('#positionWorksheet'), button=$('#worksheetSwitchBtn');label.textContent=name;button.hidden=!name;button.title=name;button.setAttribute('aria-label',name?'Switch worksheet: '+name:'Switch worksheet')}
 const LOCAL_DB='ContactCallerLocalV1';function openLocalDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(LOCAL_DB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('snapshots'))db.createObjectStore('snapshots',{keyPath:'key'});if(!db.objectStoreNames.contains('queue'))db.createObjectStore('queue',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}async function idbPut(store,value){const db=await openLocalDb();return new Promise((resolve,reject)=>{const tx=db.transaction(store,'readwrite');tx.objectStore(store).put(value);tx.oncomplete=()=>resolve();tx.onerror=tx.onabort=()=>reject(tx.error||Error('Local save failed'))})}async function idbGet(store,key){const db=await openLocalDb();return new Promise((resolve,reject)=>{const req=db.transaction(store).objectStore(store).get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}async function idbAll(store){const db=await openLocalDb();return new Promise((resolve,reject)=>{const req=db.transaction(store).objectStore(store).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)})}async function idbDelete(store,key){const db=await openLocalDb();return new Promise((resolve,reject)=>{const tx=db.transaction(store,'readwrite');tx.objectStore(store).delete(key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}function workbookKey(){return book&&tab?`${book.id}:${tab.id}`:''}function updateLocalSyncStatus(text){const el=$('#localSyncStatus');if(el)el.textContent=text}let lastQueueTimestamp=0;function nextQueueTimestamp(){lastQueueTimestamp=Math.max(Date.now(),lastQueueTimestamp+1);return new Date(lastQueueTimestamp).toISOString()}
+// Conservative conflict guard for single-cell edits, grouped by queued operation.
+function syncValue(v){return String(v??'')}
+function compareEdit(base,local,remote){return syncValue(local)===syncValue(remote)?'equal':syncValue(base)===syncValue(remote)?'upload':syncValue(base)===syncValue(local)?'remote':'conflict'}
+function conflictTime(value){const d=new Date(value||'');return Number.isFinite(d.getTime())?d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'long'}):'Modification time unknown'}
+async function queuedBaseline(data){
+ const snap=await idbGet('snapshots',workbookKey());if(!snap)return null;
+ const result=[];for(const x of data){const m=/!([A-Z]+)(\d+)$/.exec(x.range);if(!m||x.values?.length!==1||x.values[0].length!==1)return null;
+ let col=0;for(const ch of m[1])col=col*26+ch.charCodeAt(0)-64;col--;const c=snap.contacts.find(c=>c.row===Number(m[2]));if(!c||!c.id)return null;
+ const fields={remark:'savedRemark',last:'last',outcome:'outcome',attempt:'attempts',follow:'followUp',callOutcome:'callOutcome',waUsername:'waUsername'};
+ let base,known=false;for(const [k,f] of Object.entries(fields))if(snap.cols[k]===col){base=c[f];known=true;break}
+ if(col===snap.cols.leadStatus){base=encodeLeadStatus(c.leadStatus,c.messageFollowUp);known=true}
+ const phone=(c.allPhoneCells||c.phones).find(p=>p.col===col);if(phone){base=phone.value;known=true}
+ if(col===snap.cols.updated){continue}if(!known)return null;
+ result.push({contactId:String(c.id),name:c.name,column:col,header:snap.headers[col],base:syncValue(base),local:syncValue(x.values[0][0]),range:x.range});
+ }return result;
+}
+async function reviewQueuedItem(item){
+ if(item.path!=='/values:batchUpdate')return true;
+ if(!item.baseline){item.lastError='Original values unknown: review legacy pending edits';await idbPut('queue',item);return false}
+ if(item.key!==workbookKey()){item.lastError='Load original worksheet to review pending edits';await idbPut('queue',item);return false}
+ const rows=await vals(sheet(tab.title));const conflicts=[];
+ for(const field of item.baseline){if(rows[hr]?.[field.column]!==field.header){item.lastError='Column mapping changed';await idbPut('queue',item);return false}
+ const matches=rows.map((r,i)=>[r,i]).filter(([r,i])=>i>hr&&String(r[cols.id]??'')===field.contactId);if(matches.length!==1||matches[0][1]+1!==Number(/\d+$/.exec(field.range)[0])){item.lastError='Contact row moved or ID ambiguous: review before upload';await idbPut('queue',item);return false}
+ const remote=syncValue(matches[0][0][field.column]);const decision=compareEdit(field.base,field.local,remote);if(decision==='conflict'||decision==='remote')conflicts.push({...field,remote});
+ }
+ item.conflicts=conflicts;if(conflicts.length){item.lastError='Conflict requires review';await idbPut('queue',item);return false}return true;
+}
+async function showConflicts(){const list=$('#conflictList');list.replaceChildren();const items=await pendingForWorkbook();for(const item of items.filter(x=>x.lastError)){const box=document.createElement('section');addTextElement(box,'h3',item.lastError);addTextElement(box,'strong','Local modification: '+conflictTime(item.createdAt));addTextElement(box,'p','Agent: '+(item.agent||'Unknown')+' | Device: '+(item.device||'Unknown'));for(const x of item.conflicts||[]){addTextElement(box,'h4',x.name+' - '+x.header);addTextElement(box,'p','Original: '+x.base);addTextElement(box,'p','This device: '+x.local);addTextElement(box,'strong','Google Sheets: '+x.remote);addTextElement(box,'p','Remote modification time unknown');}list.append(box)}if(!list.children.length)addTextElement(list,'p','No flagged pending operations.');openAppDialog($('#conflictDialog'))}
+
 async function queueWrite(path,opt){
  const item={id:crypto.randomUUID(),key:workbookKey(),bookId:book.id,path,opt,createdAt:nextQueueTimestamp(),attempts:0};
- await idbPut('queue',item);
+ if(path==='/values:batchUpdate'){item.baseline=await queuedBaseline(JSON.parse(opt.body).data);item.agent=pref().agentName;item.device=localStorage.ccDeviceId||(localStorage.ccDeviceId=crypto.randomUUID());}await idbPut('queue',item);
  try{const count=(await idbAll('queue')).filter(x=>x.bookId===item.bookId).length;if(book?.id===item.bookId){if(reconnectRequired)reconnectCount=count;updateLocalSyncStatus(`${count} pending local change${count===1?'':'s'}`);state('Local \u00b7 pending sync');await saveLocalSnapshot()}}catch(error){console.warn('Write queued, but local status or snapshot could not be updated',error)}
  return{queued:true};
 }
@@ -28,6 +57,7 @@ async function syncPendingChanges(){
   const items=(await idbAll('queue')).filter(x=>x.bookId===source).sort((a,b)=>String(a.createdAt??'').localeCompare(String(b.createdAt??'')));
   for(const item of items){
    if(book?.id!==source||token!==usedToken)break;
+   if(!await reviewQueuedItem(item)){problem=item.lastError;break;}
    try{
     const r=await fetch('https://sheets.googleapis.com/v4/spreadsheets/'+item.bookId+item.path,{...item.opt,headers:{Authorization:'Bearer '+usedToken,'Content-Type':'application/json'}});
     if(r.ok){await idbDelete('queue',item.id);continue}
@@ -414,7 +444,7 @@ async function setMessageFollowUp(next){
    data.push({range:`${sheet(tab.title)}!${a1(legacy)}${c.row}`,values:[['']]});
   }
   const opt={method:'POST',body:JSON.stringify({valueInputOption:'RAW',data})};
-  await idbPut('queue',{id:crypto.randomUUID(),key:source,bookId,path:'/values:batchUpdate',opt,createdAt:nextQueueTimestamp(),attempts:0});
+  await queueWrite('/values:batchUpdate',opt);
   c.messageFollowUp=next;
   c.legacyMessageFollowUp=false;
   if(reconnectRequired)void refreshReconnectCount();
@@ -843,7 +873,7 @@ function bindBackNavigation(){
   if(document.visibilityState==='visible'&&allowSystemExit){allowSystemExit=false;backState=browserHistory.state?.contactCallerBack||backState;document.addEventListener('click',armOnTap,true)}
  });
 }
-bindBackNavigation();$('#waCompact').onclick=()=>{const c=current();if(c){showWhatsAppUsername(c,true);openAppDialog($('#waCompactDialog'))}};$('#remark').addEventListener('input',resizeCompactRemark);window.addEventListener('resize',()=>{if(current())resizeCompactRemark()});
+bindBackNavigation();$('#conflictsBtn').onclick=()=>showConflicts().catch(e=>toast(e.message));$('#waCompact').onclick=()=>{const c=current();if(c){showWhatsAppUsername(c,true);openAppDialog($('#waCompactDialog'))}};$('#remark').addEventListener('input',resizeCompactRemark);window.addEventListener('resize',()=>{if(current())resizeCompactRemark()});
 $('#mapColumnsBtn').onclick=remapCurrentWorksheet;$('#saveWaUsername').onclick=saveWhatsAppUsername;
 $('#worksheetSwitchBtn').onclick=openWorksheetPicker;
 $('#worksheetConfirm').addEventListener('cancel',e=>{if(worksheetSwitchBusy)e.preventDefault()});

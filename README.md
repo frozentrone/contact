@@ -1,3 +1,6 @@
+## 3.1.0-beta.2 - TEST COPY ONLY
+Partial conflict guard: checks queued value operations against local snapshot and current remote values; blocks unknown baselines, moved rows and mismatches. Review in Menu > Conflicts, with local queue timestamp, agent/device and unknown remote timestamp. No resolution buttons other than Resolve later yet. Queue stops at conflict; no concurrent-write guarantee. Snapshot baselines can be stale; test only. Shared mappings and remote field timestamps not implemented. Sync beta.1 before upgrade. Deploy app.js, index.html, sw.js, version.json together; retain config.js and styles.css.
+
 ## 3.1.0-beta.1 - TEST WORKBOOK ONLY
 
 Partial architecture preview. Adds conservative periodic remote refresh after existing queue drains, log ID deduplication in downloaded history, visible online load failure, and version-locked application cache. No migration deletes records or pending queue. Existing upload engine remains unchanged: no conflict detection, timestamp dialog, shared mappings or concurrent-write protection yet. Do not use simultaneously on a production workbook. Manual refresh needed for changed headers or added/deleted contacts. Sync pending edits on v3.0.9 first. Deploy app.js, index.html, sw.js, version.json together; retain config.js and styles.css. Test on a copy only.
