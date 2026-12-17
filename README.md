@@ -1,3 +1,6 @@
+## 3.1.0-beta.8 - TEST COPY ONLY
+Shared worksheet mapping via hidden PWA_Settings, validated against headers on load. Latest saved mapping is reused; explicit Map columns can publish a new mapping. Conflict panel spacing and recorded-time comparison improved; device clocks may differ. Existing pending queue retained. Independent downloads, broader grouped resolution, agent fallback and retry integrity still outstanding. Test on copied workbook only. Deploy app.js, index.html, styles.css, sw.js, version.json together; retain config.js.
+
 ## 3.1.0-beta.7 - TEST COPY ONLY
 Adds shared PWA_Change_Log for successful queued field edits and associated resolution data. Matching logged remote values show logged time/agent/device, not proof of latest edit. Audit append is separate from value upload and can fail or duplicate under simultaneous retries; not transactional. Transitive contact dependency guard improved. Shared mapping, broader grouped resolution, independent downloads and full retry integrity still outstanding. Not RC1. Test on workbook copy. Keep config.js; deploy app.js, index.html, sw.js, version.json together.
 
