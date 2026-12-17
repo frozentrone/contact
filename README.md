@@ -1,3 +1,7 @@
+## 3.1.0-beta.1 - TEST WORKBOOK ONLY
+
+Partial architecture preview. Adds conservative periodic remote refresh after existing queue drains, log ID deduplication in downloaded history, visible online load failure, and version-locked application cache. No migration deletes records or pending queue. Existing upload engine remains unchanged: no conflict detection, timestamp dialog, shared mappings or concurrent-write protection yet. Do not use simultaneously on a production workbook. Manual refresh needed for changed headers or added/deleted contacts. Sync pending edits on v3.0.9 first. Deploy app.js, index.html, sw.js, version.json together; retain config.js and styles.css. Test on a copy only.
+
 ## Contact Caller 3.0.9
 
 - Map multiple address columns in worksheet order. Blank and repeated whole components omitted. Combined address appears in card and Map search; original cells unchanged. Existing mappings retain their single address until edited through Menu > Map columns.
