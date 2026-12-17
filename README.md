@@ -1,3 +1,6 @@
+## 3.1.0-beta.9 - TEST COPY ONLY
+Conservative partial remote refresh preserves whole contacts with identifiable pending edits and retains local history; stops for moved pending rows, unknown operations or changed queue. Shared mapping write checks last read value (not atomic). Known activity append retry IDs checked before sending. Unknown agent remains unknown unless configured. Broader grouped resolution and transactional retry protection remain outstanding. Test on copied workbook. Deploy app.js, index.html, sw.js, version.json together; retain config.js and styles.css.
+
 ## 3.1.0-beta.8 - TEST COPY ONLY
 Shared worksheet mapping via hidden PWA_Settings, validated against headers on load. Latest saved mapping is reused; explicit Map columns can publish a new mapping. Conflict panel spacing and recorded-time comparison improved; device clocks may differ. Existing pending queue retained. Independent downloads, broader grouped resolution, agent fallback and retry integrity still outstanding. Test on copied workbook only. Deploy app.js, index.html, styles.css, sw.js, version.json together; retain config.js.
 

@@ -1,4 +1,4 @@
-'use strict';const APP_VERSION='3.1.0-beta.8';
+'use strict';const APP_VERSION='3.1.0-beta.9';
 const INTERNAL_LOG_TABS = new Set(['PWA_Call_Log', 'PWA_Lead_Status_Log']);
 const $=s=>document.querySelector(s),CFG=window.CONTACT_CALLER_CONFIG||{},SCOPE='https://www.googleapis.com/auth/drive.file',MIME='application/vnd.google-apps.spreadsheet';const REQUIRED=['Contact ID','Remark','Last Call Attempt','Last Call Outcome','Attempt Count','Next Follow-up','Last Updated','Call Outcome','Lead Status','WhatsApp Username'];const A={name:['customer name','customer','name','full name','contact name','client name','client'],phone:['phone number','phone','telephone','tel','mobile','mobile number','contact number','handphone','whatsapp'],remark:['remark','remarks','notes','comment','comments','call notes'],address:['address','location','area','town','city']};let reconnectRequired=false,authInFlight=false,reconnectCount=null,worksheetSwitchBusy=false,manualSyncBusy=false,tokenClient,token='',pickerReady=false,googleReady=false,lastAuthError='',book=null,tab=null,headers=[],hr=0,cols={},contacts=[],view=[],idx=0,sessionQueueFrozen=false,statusFilter='All leads',outcomeFilter='All outcomes',activity=[],historyOpen=false,history=[],historyId='',pinnedContact=null,historyRequestId=0,callSaveBusy=false,leadSaveBusy=false,animating=false,timer=0,pointer=null,startX=0,waitingWorker=null,exitArmed=false,exitInProgress=false,exitPromptOpen=false,localHistoryReady=false,localCallRows=[],localLeadRows=[],snapshotTimer=0,syncingLocal=false,remoteSyncActive=false,autosyncTimer=0,autosyncRunning=false,batchPhoneCandidates=[],duplicateGroups=new Map(),activeDuplicateSignature='';const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),sheet=s=>`'${String(s).replaceAll("'","''")}'`,a1=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};const pref=()=>({country:localStorage.country||'60',agentName:localStorage.agentName||'',businessName:localStorage.businessName||'',area:localStorage.serviceArea||'',agentPhone:localStorage.agentPhone||''});function toast(m){let e=$('#toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2800)}function state(m){$('#syncState').textContent=reconnectRequired&&!authInFlight?'Reconnect to sync'+(reconnectCount===null?'':' · '+reconnectCount+' pending'):m;updateBannerSync()}
 async function refreshReconnectCount(){const source=book?.id;try{const pending=await pendingForWorkbook();if(reconnectRequired&&book?.id===source){reconnectCount=pending.length;state('Reconnect to sync')}}catch{}}
@@ -75,7 +75,7 @@ async function showConflicts(){const list=$('#conflictList');list.replaceChildre
 
 async function queueWrite(path,opt){
  const item={id:crypto.randomUUID(),key:workbookKey(),bookId:book.id,path,opt,createdAt:nextQueueTimestamp(),attempts:0};
- if(path==='/values:batchUpdate'){item.baseline=await queuedBaseline(JSON.parse(opt.body).data);item.agent=pref().agentName;item.device=localStorage.ccDeviceId||(localStorage.ccDeviceId=crypto.randomUUID());}await idbPut('queue',item);
+ if(path==='/values:batchUpdate'){item.baseline=await queuedBaseline(JSON.parse(opt.body).data);item.agent=String(pref().agentName||'').trim()||'Unknown';item.device=localStorage.ccDeviceId||(localStorage.ccDeviceId=crypto.randomUUID());}await idbPut('queue',item);
  try{const count=(await idbAll('queue')).filter(x=>x.bookId===item.bookId).length;if(book?.id===item.bookId){if(reconnectRequired)reconnectCount=count;updateLocalSyncStatus(`${count} pending local change${count===1?'':'s'}`);state('Local \u00b7 pending sync');await saveLocalSnapshot()}}catch(error){console.warn('Write queued, but local status or snapshot could not be updated',error)}
  return{queued:true};
 }
@@ -92,6 +92,7 @@ const CHANGE_HEADERS=['Event ID','Worksheet ID','Contact ID','Field','Original',
 async function getChangeSheet(){const meta=await api('?fields=sheets(properties(sheetId,title,hidden))');let p=meta.sheets?.find(x=>x.properties.title===CHANGE_LOG)?.properties;if(!p){const r=await api(':batchUpdate',{method:'POST',body:JSON.stringify({requests:[{addSheet:{properties:{title:CHANGE_LOG,hidden:true}}}]})});p=r.replies[0].addSheet.properties;await api('/values/'+encodeURIComponent(sheet(CHANGE_LOG)+'!A1:J1')+'?valueInputOption=RAW',{method:'PUT',body:JSON.stringify({values:[CHANGE_HEADERS]})})}const head=await vals(sheet(CHANGE_LOG)+'!A1:J1');if(JSON.stringify(head[0])!==JSON.stringify(CHANGE_HEADERS))throw Error('Change log headers do not match; no upload attempted');return p.sheetId}
 function auditRows(item,worksheetId){return (item.baseline||[]).map((x,i)=>[item.id+':'+i,String(worksheetId),x.contactId,x.header,x.base,x.local,item.createdAt,item.agent||'',item.device||'',JSON.stringify(item.resolutions||[])]);}
 async function sharedAudit(item){if(!item.baseline?.length)return;const was=remoteSyncActive;remoteSyncActive=true;try{const rows=auditRows(item,tab.id),id=await getChangeSheet(),existing=await vals(sheet(CHANGE_LOG)+'!A2:A'),seen=new Set(existing.map(r=>r[0])),missing=rows.filter(r=>!seen.has(r[0]));if(!missing.length)return;await api(':batchUpdate',{method:'POST',body:JSON.stringify({requests:[{appendCells:{sheetId:id,rows:missing.map(r=>({values:r.map(v=>({userEnteredValue:{stringValue:String(v??'')}}))})),fields:'userEnteredValue'}}]})})}finally{remoteSyncActive=was}}
+async function alreadyAppended(item){if(!item.path.includes(':append?'))return false;const body=JSON.parse(item.opt.body),rows=body.values;if(!rows?.length||rows.some(r=>!r[0]))return false;const path=decodeURIComponent(item.path);const title=path.includes('PWA_Call_Log')?'PWA_Call_Log':path.includes('PWA_Lead_Status_Log')?'PWA_Lead_Status_Log':null;if(!title)return false;const remote=await vals(sheet(title)+'!A2:A'),ids=new Set(remote.map(r=>String(r[0])));return rows.every(r=>ids.has(String(r[0])))}
 async function syncPendingChanges(){
  if(resolvingConflict||syncingLocal||messageFollowUpBusy||!token||!book)return;
  const source=book.id,usedToken=token;let problem='';syncingLocal=true;
@@ -104,6 +105,7 @@ async function syncPendingChanges(){
    if(!await reviewQueuedItem(item)){problem=item.lastError;if(item.lastError==='Conflict requires review'&&ids){for(const id of ids)blocked.add(id);continue}break;}
    if(item.path==='/values:batchUpdate'&&!JSON.parse(item.opt.body).data.length){await archiveResolution(item);await idbDelete('queue',item.id);continue;}
    try{
+    if(await alreadyAppended(item)){await idbDelete('queue',item.id);continue}
     const r=await fetch('https://sheets.googleapis.com/v4/spreadsheets/'+item.bookId+item.path,{...item.opt,headers:{Authorization:'Bearer '+usedToken,'Content-Type':'application/json'}});
     if(r.ok){if(item.path==='/values:batchUpdate')await sharedAudit(item);await archiveResolution(item);await idbDelete('queue',item.id);continue}
     if(r.status===401){requireGoogleReconnect(usedToken);break}
@@ -134,21 +136,24 @@ function prepareRemoteContacts(rows,mapping,columns,oldContacts){
  }
  if(next.length!==oldContacts.length)throw Error('Contact rows changed. Refresh local copy manually.');return next;
 }
+function preservePendingContacts(next,old,pending){const blocked=new Set();for(const item of pending){const ids=operationContacts(item);if(!ids)return null;for(const id of ids)blocked.add(id)}const prior=new Map(old.map(c=>[String(c.id),c]));return next.map(c=>blocked.has(String(c.id))?prior.get(String(c.id)):c)}
 async function pullRemoteChanges(){
  if(!pullReady())return false;const source=workbookKey(),original=contacts,currentId=current()?.id,position=$('#card').scrollTop;
- if((await pendingForWorkbook()).length)return false;
+ const pendingBefore=await pendingForWorkbook();if(pendingBefore.some(x=>!operationContacts(x)))return false;
  const saved=JSON.parse(localStorage.getItem(mapStorageKey())||'null');if(!saved)return false;
  const [rows,calls,leads]=await Promise.all([vals(sheet(tab.title)),vals("'PWA_Call_Log'!A2:H"),vals("'PWA_Lead_Status_Log'!A2:H")]);
- if(source!==workbookKey()||contacts!==original||!pullReady()||(await pendingForWorkbook()).length)return false;
+ if(source!==workbookKey()||contacts!==original||!pullReady())return false;
  if(JSON.stringify(rows[hr]||[])!==JSON.stringify(headers))throw Error('Headers changed. Use Map columns to review.');
  const mapping=ContactCallerMapping.resolve(rows,saved);if(!mapping||mapping.headerRow!==hr)throw Error('Mapping changed. Review columns.');
- const next=prepareRemoteContacts(rows,mapping,cols,contacts);
+ const pendingAfter=await pendingForWorkbook();if(JSON.stringify(pendingAfter)!==JSON.stringify(pendingBefore))return false;
+ const next=preservePendingContacts(prepareRemoteContacts(rows,mapping,cols,contacts),contacts,pendingAfter);if(!next)return false;
+ if(pendingAfter.length&&next.some(c=>!c||!rows[c.row-1]||String(rows[c.row-1][cols.id])!==String(c.id)))return false;
  if(!pullReady()||source!==workbookKey())return false;
- contacts=next;localCallRows=reconcileHistoryRows(calls);localLeadRows=reconcileHistoryRows(leads);localHistoryReady=true;
+ contacts=next;localCallRows=reconcileHistoryRows([...calls,...(pendingAfter.length?localCallRows:[])]);localLeadRows=reconcileHistoryRows([...leads,...(pendingAfter.length?localLeadRows:[])]);localHistoryReady=true;
  buildDuplicateGroups();filter(false);const index=view.findIndex(c=>c.id===currentId);if(index>=0)idx=index;else pinnedContact=contacts.find(c=>c.id===currentId)||null;
  render();$('#card').scrollTop=position;if(historyOpen&&current())await loadHistory();await saveLocalSnapshot();return true;
 }
-async function runAutosync(){if(autosyncRunning||syncingLocal||remoteSyncActive||!book?.id||!token||worksheetSwitchBusy)return;if(!navigator.onLine){state('Offline - changes remain local');return}autosyncRunning=true;try{const pending=await pendingForWorkbook();if(pending.length)await syncPendingChanges();if((await pendingForWorkbook()).length){state('Pending local edits');return}if(await pullRemoteChanges())state('Synced - remote refreshed')}catch(error){state('Sync delayed: '+error.message)}finally{autosyncRunning=false}}
+async function runAutosync(){if(autosyncRunning||syncingLocal||remoteSyncActive||!book?.id||!token||worksheetSwitchBusy)return;if(!navigator.onLine){state('Offline - changes remain local');return}autosyncRunning=true;try{const pending=await pendingForWorkbook();if(pending.length)await syncPendingChanges();const left=(await pendingForWorkbook()).length;if(await pullRemoteChanges())state(left?'Remote refreshed - pending edits preserved':'Synced - remote refreshed');else if(left)state('Pending local edits')}catch(error){state('Sync delayed: '+error.message)}finally{autosyncRunning=false}}
 function saveSelection(){localStorage.selection=JSON.stringify({book,tab});updateSourceDisplay()}async function api(path,opt={}){
  const write=(opt.method||'GET')!=='GET';
  const localEdit=path==='/values:batchUpdate'||(path.startsWith('/values/')&&path.includes(':append?'));
@@ -375,12 +380,13 @@ const SETTINGS_TAB='PWA_Settings';
 const SETTINGS_HEADERS=['Worksheet ID','Mapping JSON','Saved UTC'];
 async function sharedMappingRows(){const meta=await api('?fields=sheets(properties(sheetId,title,hidden))');const p=meta.sheets?.find(x=>x.properties.title===SETTINGS_TAB)?.properties;if(!p)return null;const rows=await vals(sheet(SETTINGS_TAB)+'!A:C');if(JSON.stringify(rows[0])!==JSON.stringify(SETTINGS_HEADERS))throw Error('PWA_Settings headers do not match');return rows;}
 function selectSharedMapping(rows,id){const row=(rows||[]).slice(1).filter(r=>String(r[0])===String(id)).at(-1);return row?JSON.parse(row[1]):null;}
+let mappingReadVersion=null;
 async function publishMapping(mapping){let rows=await sharedMappingRows();if(!rows){const result=await api(':batchUpdate',{method:'POST',body:JSON.stringify({requests:[{addSheet:{properties:{title:SETTINGS_TAB,hidden:true}}}]})});const id=result.replies[0].addSheet.properties.sheetId;await api(':batchUpdate',{method:'POST',body:JSON.stringify({requests:[{updateCells:{start:{sheetId:id,rowIndex:0,columnIndex:0},rows:[{values:SETTINGS_HEADERS.map(stringValue=>({userEnteredValue:{stringValue}}))}],fields:'userEnteredValue'}}]})});rows=[SETTINGS_HEADERS]}
- const prior=selectSharedMapping(rows,tab.id);if(prior&&JSON.stringify(prior)===JSON.stringify(mapping))return;await api('/values/'+encodeURIComponent(sheet(SETTINGS_TAB)+'!A:C')+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{method:'POST',body:JSON.stringify({values:[[String(tab.id),JSON.stringify(mapping),new Date().toISOString()]]})});}
+ const prior=selectSharedMapping(rows,tab.id);if(prior&&JSON.stringify(prior)===JSON.stringify(mapping))return;if(JSON.stringify(prior)!==mappingReadVersion)throw Error('Shared mapping changed on another device. Reload before publishing.');await api('/values/'+encodeURIComponent(sheet(SETTINGS_TAB)+'!A:C')+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{method:'POST',body:JSON.stringify({values:[[String(tab.id),JSON.stringify(mapping),new Date().toISOString()]]})});}
 async function getContactMapping(rows,force){
  const key=mapStorageKey();let saved=null;
  try{saved=JSON.parse(localStorage.getItem(key)||'null')}catch{}
- const shared=selectSharedMapping(await sharedMappingRows(),tab.id);if(shared)saved=shared;
+ const shared=selectSharedMapping(await sharedMappingRows(),tab.id);mappingReadVersion=JSON.stringify(shared);if(shared)saved=shared;
  const resolved=saved?ContactCallerMapping.resolve(rows,saved):null;
  if(resolved&&[resolved.name,...resolved.addresses,...resolved.phones].every(i=>i===null||mapAllowed(rows[resolved.headerRow][i]))&&!force&&saved.primaryConfirmed){resolved.primaryConfirmed=true;return resolved;}
  const start=resolved?.headerRow??(saved&&rows[saved.headerRow]?saved.headerRow:header(rows));
