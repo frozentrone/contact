@@ -1,4 +1,4 @@
-'use strict';const APP_VERSION='3.1.0-beta.9';
+'use strict';const APP_VERSION='3.1.0-rc.1';
 const INTERNAL_LOG_TABS = new Set(['PWA_Call_Log', 'PWA_Lead_Status_Log']);
 const $=s=>document.querySelector(s),CFG=window.CONTACT_CALLER_CONFIG||{},SCOPE='https://www.googleapis.com/auth/drive.file',MIME='application/vnd.google-apps.spreadsheet';const REQUIRED=['Contact ID','Remark','Last Call Attempt','Last Call Outcome','Attempt Count','Next Follow-up','Last Updated','Call Outcome','Lead Status','WhatsApp Username'];const A={name:['customer name','customer','name','full name','contact name','client name','client'],phone:['phone number','phone','telephone','tel','mobile','mobile number','contact number','handphone','whatsapp'],remark:['remark','remarks','notes','comment','comments','call notes'],address:['address','location','area','town','city']};let reconnectRequired=false,authInFlight=false,reconnectCount=null,worksheetSwitchBusy=false,manualSyncBusy=false,tokenClient,token='',pickerReady=false,googleReady=false,lastAuthError='',book=null,tab=null,headers=[],hr=0,cols={},contacts=[],view=[],idx=0,sessionQueueFrozen=false,statusFilter='All leads',outcomeFilter='All outcomes',activity=[],historyOpen=false,history=[],historyId='',pinnedContact=null,historyRequestId=0,callSaveBusy=false,leadSaveBusy=false,animating=false,timer=0,pointer=null,startX=0,waitingWorker=null,exitArmed=false,exitInProgress=false,exitPromptOpen=false,localHistoryReady=false,localCallRows=[],localLeadRows=[],snapshotTimer=0,syncingLocal=false,remoteSyncActive=false,autosyncTimer=0,autosyncRunning=false,batchPhoneCandidates=[],duplicateGroups=new Map(),activeDuplicateSignature='';const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),sheet=s=>`'${String(s).replaceAll("'","''")}'`,a1=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};const pref=()=>({country:localStorage.country||'60',agentName:localStorage.agentName||'',businessName:localStorage.businessName||'',area:localStorage.serviceArea||'',agentPhone:localStorage.agentPhone||''});function toast(m){let e=$('#toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2800)}function state(m){$('#syncState').textContent=reconnectRequired&&!authInFlight?'Reconnect to sync'+(reconnectCount===null?'':' · '+reconnectCount+' pending'):m;updateBannerSync()}
 async function refreshReconnectCount(){const source=book?.id;try{const pending=await pendingForWorkbook();if(reconnectRequired&&book?.id===source){reconnectCount=pending.length;state('Reconnect to sync')}}catch{}}
@@ -34,14 +34,37 @@ async function queuedBaseline(data){
  result.push({contactId:String(c.id),name:c.name,column:col,header:snap.headers[col],base:syncValue(base),local:syncValue(x.values[0][0]),range:x.range});
  }return result;
 }
+function retargetQueuedGroup(item,rows,headerIndex,columns,headers,title){
+ const body=JSON.parse(item.opt.body),base=item.baseline,prefix=sheet(title)+'!';
+ if(!body.data.length&&!base.length)return {body,baseline:base};
+ if(!base.length||!Number.isInteger(columns.id)||rows[headerIndex]?.[columns.id]!==headers[columns.id])throw Error('Cannot verify Contact ID column');
+ const rowIds=new Map();for(let i=headerIndex+1;i<rows.length;i++){const id=syncValue(rows[i]?.[columns.id]);if(id)rowIds.set(id,rowIds.has(id)?null:i+1)}
+ const rowMap=new Map(),seen=new Set(),baseline=base.map(field=>{
+  const oldRange=new RegExp('^'+a1(field.column)+'([1-9][0-9]*)$').exec(field.range.slice(prefix.length));
+  if(!field.range.startsWith(prefix)||!oldRange||seen.has(field.range)||rows[headerIndex]?.[field.column]!==field.header)throw Error('Column or range changed; pending edits retained');
+  seen.add(field.range);const target=rowIds.get(String(field.contactId));if(!target)throw Error('Contact ID missing or duplicated; pending edits retained');
+  if(rowMap.has(oldRange[1])&&rowMap.get(oldRange[1])!==target)throw Error('Conflicting contact row references');rowMap.set(oldRange[1],target);
+  return {...field,range:prefix+a1(field.column)+target};
+ });
+ const ranges=new Map(base.map((x,i)=>[x.range,baseline[i].range]));const used=new Set();
+ const data=body.data.map(cell=>{if(!cell.range.startsWith(prefix)||used.has(cell.range)||cell.values?.length!==1||cell.values[0]?.length!==1)throw Error('Unrecognised queued write');used.add(cell.range);let range=ranges.get(cell.range);
+  if(!range){const match=Number.isInteger(columns.updated)&&new RegExp('^'+a1(columns.updated)+'([1-9][0-9]*)$').exec(cell.range.slice(prefix.length));if(!match||!rowMap.has(match[1])||rows[headerIndex]?.[columns.updated]!==headers[columns.updated])throw Error('Cannot verify grouped metadata');range=prefix+a1(columns.updated)+rowMap.get(match[1]);}
+  return {...cell,range};
+ });
+ if(base.some(x=>!used.has(x.range)))throw Error('Queued baseline does not match write');return {body:{...body,data},baseline};
+}
 async function reviewQueuedItem(item){
  if(item.path!=='/values:batchUpdate')return true;
  if(!item.baseline){item.lastError='Original values unknown: review legacy pending edits';await idbPut('queue',item);return false}
  if(item.key!==workbookKey()){item.lastError='Load original worksheet to review pending edits';await idbPut('queue',item);return false}
- const rows=await vals(sheet(tab.title));const conflicts=[];let audit=[];try{audit=await vals(sheet(CHANGE_LOG)+'!A2:J')}catch{}
- for(const field of item.baseline){if(rows[hr]?.[field.column]!==field.header){item.lastError='Column mapping changed';await idbPut('queue',item);return false}
- const matches=rows.map((r,i)=>[r,i]).filter(([r,i])=>i>hr&&String(r[cols.id]??'')===field.contactId);if(matches.length!==1||matches[0][1]+1!==Number(/\d+$/.exec(field.range)[0])){item.lastError='Contact row moved or ID ambiguous: review before upload';await idbPut('queue',item);return false}
- const remote=syncValue(matches[0][0][field.column]);const decision=compareField(field,remote);if(decision==='conflict'||decision==='remote'){const event=audit.filter(r=>String(r[1])===String(tab.id)&&String(r[2])===field.contactId&&r[3]===field.header).at(-1);const verified=event&&syncValue(event[5])===remote;conflicts.push({...field,remote,remoteRowUpdated:matches[0][0][cols.updated]||'',remoteEventTime:verified?event[6]:'',remoteAgent:verified?event[7]:'',remoteDevice:verified?event[8]:''});}
+ const key=workbookKey(),title=tab.title,rows=await vals(sheet(title));if(key!==workbookKey())return false;
+ const conflicts=[];let audit=null;
+ try{const retarget=retargetQueuedGroup(item,rows,hr,cols,headers,title);item.baseline=retarget.baseline;item.opt={...item.opt,body:JSON.stringify(retarget.body)}}catch(error){item.conflicts=[];item.lastError=error.message;await idbPut('queue',item);return false}
+ const rowForRange=range=>rows[Number(/\d+$/.exec(range)[0])-1];
+ item.reviewValues=item.baseline.map(x=>({...x,remote:syncValue(rowForRange(x.range)[x.column])}));
+ for(const field of item.reviewValues){const remote=field.remote,decision=compareField(field,remote);if(decision==='conflict'||decision==='remote'||(field.approvedRemote!==undefined&&remote!==field.approvedRemote&&remote!==field.local)){
+ if(audit===null){try{audit=await vals(sheet(CHANGE_LOG)+'!A2:J')}catch{audit=[]}if(key!==workbookKey())return false}
+ const event=audit.filter(r=>String(r[1])===String(tab.id)&&String(r[2])===field.contactId&&r[3]===field.header).at(-1);const verified=event&&syncValue(event[5])===remote;conflicts.push({...field,remote,remoteRowUpdated:rowForRange(field.range)[cols.updated]||'',remoteEventTime:verified?event[6]:'',remoteAgent:verified?event[7]:'',remoteDevice:verified?event[8]:''});}
  }
  item.conflicts=conflicts;if(!conflicts.length&&item.lastError){delete item.lastError;await idbPut('queue',item)}if(conflicts.length){item.lastError='Conflict requires review';await idbPut('queue',item);return false}return true;
 }
@@ -49,6 +72,19 @@ let resolvingConflict=false;
 function remarkConflictGroup(item,x,remarkColumn,updatedColumn){
  const data=JSON.parse(item.opt.body).data,match=/!([A-Z]+)(\d+)$/.exec(x.range);if(!match||x.column!==remarkColumn||item.baseline?.length!==1)return false;
  const timestampRange=x.range.slice(0,match.index+1)+a1(updatedColumn)+match[2];return data.length===2&&data.some(v=>v.range===x.range)&&data.some(v=>v.range===timestampRange);
+}
+function statusConflictGroup(item,columns){
+ const fields=item.baseline||[],allowed=new Set([columns.outcome,columns.callOutcome,columns.last,columns.follow,columns.attempt,columns.leadStatus,columns.messageFollowUp].filter(Number.isInteger));
+ return fields.length>0&&new Set(fields.map(x=>x.contactId)).size===1&&fields.every(x=>allowed.has(x.column));
+}
+function reviewSignature(fields){return JSON.stringify((fields||[]).map(x=>[x.range,x.contactId,x.header,x.local,x.remote]));}
+function reviseStatusGroup(item,choice){
+ const next=JSON.parse(JSON.stringify(item)),body=JSON.parse(next.opt.body);
+ if(!['local','remote'].includes(choice)||next.reviewValues?.length!==next.baseline.length)throw Error('Grouped review is incomplete');
+ const observed=new Map(next.reviewValues.map(x=>[x.range,x.remote]));
+ next.resolutions=[...(next.resolutions||[]),...next.baseline.map(x=>({before:{...x},remote:observed.get(x.range),choice,value:choice==='local'?x.local:observed.get(x.range),resolvedAt:new Date().toISOString()}))];
+ if(choice==='remote'){body.data=[];next.baseline=[]}else for(const x of next.baseline){x.base=observed.get(x.range);x.approvedRemote=x.base}
+ next.opt.body=JSON.stringify(body);next.conflicts=[];delete next.lastError;return next;
 }
 function reviseConflict(item,field,choice,merged){
  const next=JSON.parse(JSON.stringify(item)),target=next.baseline.find(x=>x.range===field.range);if(!target)throw Error('Missing original field');
@@ -64,10 +100,17 @@ async function resolveOne(item,field,choice,merged){
  if(resolvingConflict||syncingLocal||autosyncRunning||remoteSyncActive||!token)return toast('Reconnect or finish current sync first');resolvingConflict=true;
  try{const fresh=(await pendingForWorkbook()).find(x=>x.id===item.id);if(!fresh||fresh.key!==workbookKey())throw Error('Pending item changed');
  await reviewQueuedItem(fresh);const actual=fresh.conflicts?.find(x=>x.range===field.range);if(fresh.lastError!=='Conflict requires review'||!actual||actual.remote!==field.remote||actual.local!==field.local)throw Error('Remote value changed. Reopen conflict review.');
- if(!(fresh.baseline?.length===1&&JSON.parse(fresh.opt.body).data.length===1)&&!remarkConflictGroup(fresh,actual,cols.remark,cols.updated))throw Error('Grouped operation not supported');const next=reviseConflict(fresh,actual,choice,merged);await idbPut('queue',next);void refreshConflictBadge().catch(()=>{});toast('Resolution saved locally. Sync will recheck remote values.');$('#conflictDialog').close();await showConflicts();
+ const grouped=statusConflictGroup(fresh,cols);if(grouped&&reviewSignature(fresh.reviewValues)!==reviewSignature(item.reviewValues))throw Error('A grouped value changed. Reopen conflict review.');
+ if(!grouped&&!(fresh.baseline?.length===1&&JSON.parse(fresh.opt.body).data.length===1)&&!remarkConflictGroup(fresh,actual,cols.remark,cols.updated))throw Error('Grouped operation not supported');const next=grouped?reviseStatusGroup(fresh,choice):reviseConflict(fresh,actual,choice,merged);await idbPut('queue',next);void refreshConflictBadge().catch(()=>{});toast('Resolution saved locally. Sync will recheck remote values.');$('#conflictDialog').close();await showConflicts();
  }catch(error){toast(error.message)}finally{resolvingConflict=false}
 }
 function conflictActions(box,item,x){
+ if(statusConflictGroup(item,cols)){
+  if(x!==item.conflicts[0])return;
+  addTextElement(box,'p','This choice applies to the whole queued status update. Existing activity history is not changed.');
+  for(const field of item.reviewValues||[])addTextElement(box,'p',field.header+': '+visibleConflictValue(field.local)+' (this device) / '+visibleConflictValue(field.remote)+' (Google Sheets)');
+  for(const [label,choice] of [['Keep local group','local'],['Keep remote group','remote']]){const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=label;button.onclick=()=>{if(confirm(label+' for all fields shown?'))void resolveOne(item,x,choice)};box.append(button)}return;
+ }
  if(!(item.baseline?.length===1&&JSON.parse(item.opt.body).data.length===1)&&!remarkConflictGroup(item,x,cols.remark,cols.updated)){addTextElement(box,'small','Grouped operation: manual resolution not yet supported.');return}
  for(const [label,choice] of [['Keep local','local'],['Keep remote','remote'],...(x.column===cols.remark?[['Combine & edit','merge']]:[])]){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=label;b.onclick=()=>{let merged;if(choice==='merge'){merged=prompt('Edit combined remark',[x.remote,x.local].filter(Boolean).join('\n'));if(merged===null)return}if(confirm(label+' for this pending field?'))void resolveOne(item,x,choice,merged)};box.append(b)}
 }
@@ -92,7 +135,13 @@ const CHANGE_HEADERS=['Event ID','Worksheet ID','Contact ID','Field','Original',
 async function getChangeSheet(){const meta=await api('?fields=sheets(properties(sheetId,title,hidden))');let p=meta.sheets?.find(x=>x.properties.title===CHANGE_LOG)?.properties;if(!p){const r=await api(':batchUpdate',{method:'POST',body:JSON.stringify({requests:[{addSheet:{properties:{title:CHANGE_LOG,hidden:true}}}]})});p=r.replies[0].addSheet.properties;await api('/values/'+encodeURIComponent(sheet(CHANGE_LOG)+'!A1:J1')+'?valueInputOption=RAW',{method:'PUT',body:JSON.stringify({values:[CHANGE_HEADERS]})})}const head=await vals(sheet(CHANGE_LOG)+'!A1:J1');if(JSON.stringify(head[0])!==JSON.stringify(CHANGE_HEADERS))throw Error('Change log headers do not match; no upload attempted');return p.sheetId}
 function auditRows(item,worksheetId){return (item.baseline||[]).map((x,i)=>[item.id+':'+i,String(worksheetId),x.contactId,x.header,x.base,x.local,item.createdAt,item.agent||'',item.device||'',JSON.stringify(item.resolutions||[])]);}
 async function sharedAudit(item){if(!item.baseline?.length)return;const was=remoteSyncActive;remoteSyncActive=true;try{const rows=auditRows(item,tab.id),id=await getChangeSheet(),existing=await vals(sheet(CHANGE_LOG)+'!A2:A'),seen=new Set(existing.map(r=>r[0])),missing=rows.filter(r=>!seen.has(r[0]));if(!missing.length)return;await api(':batchUpdate',{method:'POST',body:JSON.stringify({requests:[{appendCells:{sheetId:id,rows:missing.map(r=>({values:r.map(v=>({userEnteredValue:{stringValue:String(v??'')}}))})),fields:'userEnteredValue'}}]})})}finally{remoteSyncActive=was}}
-async function alreadyAppended(item){if(!item.path.includes(':append?'))return false;const body=JSON.parse(item.opt.body),rows=body.values;if(!rows?.length||rows.some(r=>!r[0]))return false;const path=decodeURIComponent(item.path);const title=path.includes('PWA_Call_Log')?'PWA_Call_Log':path.includes('PWA_Lead_Status_Log')?'PWA_Lead_Status_Log':null;if(!title)return false;const remote=await vals(sheet(title)+'!A2:A'),ids=new Set(remote.map(r=>String(r[0])));return rows.every(r=>ids.has(String(r[0])))}
+function missingLogRows(rows,remote){const seen=new Set(remote.map(r=>String(r[0])));return rows.filter(r=>{const id=String(r[0]);if(seen.has(id))return false;seen.add(id);return true});}
+async function pendingAppendOptions(item){
+ const path=decodeURIComponent(item.path),match=/^\/values\/'(PWA_Call_Log|PWA_Lead_Status_Log)'!A:H:append\?/.exec(path);if(!match)return item.opt;
+ const body=JSON.parse(item.opt.body);if(!body.values?.length||body.values.some(r=>!r[0]))return item.opt;
+ const remaining=missingLogRows(body.values,await vals(sheet(match[1])+'!A2:A'));
+ return remaining.length?{...item.opt,body:JSON.stringify({...body,values:remaining})}:null;
+}
 async function syncPendingChanges(){
  if(resolvingConflict||syncingLocal||messageFollowUpBusy||!token||!book)return;
  const source=book.id,usedToken=token;let problem='';syncingLocal=true;
@@ -101,13 +150,14 @@ async function syncPendingChanges(){
   const blocked=new Set();
   for(const item of items){
    if(book?.id!==source||token!==usedToken)break;
+   if(item.valuesAccepted){if(item.key!==workbookKey())break;try{await sharedAudit(item);await archiveResolution(item);await idbDelete('queue',item.id);continue}catch(error){problem='Values saved; audit pending: '+error.message;break}}
    const ids=operationContacts(item);if(blocked.size&&overlapsBlocked(ids,blocked)){if(!ids)break;for(const id of ids)blocked.add(id);continue;}
    if(!await reviewQueuedItem(item)){problem=item.lastError;if(item.lastError==='Conflict requires review'&&ids){for(const id of ids)blocked.add(id);continue}break;}
    if(item.path==='/values:batchUpdate'&&!JSON.parse(item.opt.body).data.length){await archiveResolution(item);await idbDelete('queue',item.id);continue;}
    try{
-    if(await alreadyAppended(item)){await idbDelete('queue',item.id);continue}
-    const r=await fetch('https://sheets.googleapis.com/v4/spreadsheets/'+item.bookId+item.path,{...item.opt,headers:{Authorization:'Bearer '+usedToken,'Content-Type':'application/json'}});
-    if(r.ok){if(item.path==='/values:batchUpdate')await sharedAudit(item);await archiveResolution(item);await idbDelete('queue',item.id);continue}
+    const opt=await pendingAppendOptions(item);if(book?.id!==source||token!==usedToken||item.path==='/values:batchUpdate'&&item.key!==workbookKey())break;if(!opt){await idbDelete('queue',item.id);continue}
+    const r=await fetch('https://sheets.googleapis.com/v4/spreadsheets/'+item.bookId+item.path,{...opt,headers:{Authorization:'Bearer '+usedToken,'Content-Type':'application/json'}});
+    if(r.ok){if(item.path==='/values:batchUpdate'){item.valuesAccepted=true;await idbPut('queue',item);if(item.key!==workbookKey())break;await sharedAudit(item);}await archiveResolution(item);await idbDelete('queue',item.id);continue}
     if(r.status===401){requireGoogleReconnect(usedToken);break}
     let body;try{body=await r.json()}catch{}
     problem=body?.error?.message||`Google API ${r.status}`;

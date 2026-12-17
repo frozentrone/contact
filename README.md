@@ -1,3 +1,13 @@
+## Contact Caller 3.1.0-rc.1 - TEST WORKBOOK ONLY
+Deploy app.js, index.html, sw.js and version.json together. Keep deployed config.js. Do not clear site data or change the hosting origin with pending edits. Keep beta.9 as rollback; do not downgrade while RC1 has pending changes.
+
+- Queued cell writes are re-targeted by unique Contact ID after a row move, preserving related Last Updated writes; missing IDs, duplicate IDs and header mismatches block uploads. Do not sort during live sync: a read/write race remains possible.
+- Supported single-contact call/lead status batches can use a whole-group local or remote choice; all displayed field values are rechecked. Remark merge stays separate. Existing log entries are not rewritten.
+- Activity retries send only missing log IDs. After a successful value response is durably recorded, an audit retry does not resend the value write. This is not transactional across devices or after a crash before receipt persistence.
+- No IndexedDB schema change. Agent identification and cache/snapshot redesign not included; no claims of production readiness.
+
+Test on a copy: sort after an offline edit (before Sync), resolve each side of a grouped conflict, and interrupt/retry sync. Check Contact IDs and logs, then check offline upgrade and Back in installed Samsung Internet.
+
 ## 3.1.0-beta.9 - TEST COPY ONLY
 Conservative partial remote refresh preserves whole contacts with identifiable pending edits and retains local history; stops for moved pending rows, unknown operations or changed queue. Shared mapping write checks last read value (not atomic). Known activity append retry IDs checked before sending. Unknown agent remains unknown unless configured. Broader grouped resolution and transactional retry protection remain outstanding. Test on copied workbook. Deploy app.js, index.html, sw.js, version.json together; retain config.js and styles.css.
 
