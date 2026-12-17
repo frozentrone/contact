@@ -1,6 +1,6 @@
-const CACHE='contact-caller-v3.1.0-beta.5';
-const ASSETS=['index.html','styles.css?v=3.1.0-beta.5','app.js?v=3.1.0-beta.5','manifest.webmanifest?v=3.1.0-beta.5','offline.html','icon-192.png','icon-512.png'];
-self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(ASSETS.map(x=>new Request(x,{cache:'reload'})));const html=await (await cache.match('index.html')).text();if(!html.includes('app.js?v=3.1.0-beta.5')||!html.includes('styles.css?v=3.1.0-beta.5'))throw Error('Incomplete deployment');}catch(e){await caches.delete(CACHE);throw e}})()));
+const CACHE='contact-caller-v3.1.0-beta.6';
+const ASSETS=['index.html','styles.css?v=3.1.0-beta.6','app.js?v=3.1.0-beta.6','manifest.webmanifest?v=3.1.0-beta.6','offline.html','icon-192.png','icon-512.png'];
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(ASSETS.map(x=>new Request(x,{cache:'reload'})));const html=await (await cache.match('index.html')).text();if(!html.includes('app.js?v=3.1.0-beta.6')||!html.includes('styles.css?v=3.1.0-beta.6'))throw Error('Incomplete deployment');}catch(e){await caches.delete(CACHE);throw e}})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith('contact-caller-v')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||new URL(req.url).origin!==location.origin)return;event.respondWith((async()=>{const cache=await caches.open(CACHE);if(req.mode==='navigate')return (await cache.match('index.html'))||fetch(req);const hit=await cache.match(req);if(hit)return hit;return fetch(req,{cache:'no-store'})})())});
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting()});

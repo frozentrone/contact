@@ -1,3 +1,6 @@
+## 3.1.0-beta.6 - TEST COPY ONLY
+Independent uploads for identified unrelated contacts after a genuine conflict. Same-contact later operations and unidentified operations remain blocked. Other errors stop sync. Banner counts flagged conflicting operations. Resolution records archived locally in snapshots; not shared or exposed in history yet. Remote row timestamp shown separately from unknown field timestamp. No new field metadata sheet, newer-field highlighting or extended grouped resolution yet. Pull still waits for queue to drain. Keep config.js; deploy app.js, index.html, styles.css, sw.js, version.json together. Do not clear site data.
+
 ## 3.1.0-beta.5 - TEST COPY ONLY
 Supports remark/Notes conflicts consisting of the remark and its Last Updated metadata. Keep remote drops both queued writes; Keep local and Combine retain metadata and revalidate. Other grouped operations remain pending. Separate local/remote panels; remote field timestamp unknown. Queue still stops at unresolved conflicts to avoid dependent writes. Replace app.js, index.html, styles.css, sw.js, version.json together; retain config.js; do not clear site data.
 
