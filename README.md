@@ -1,3 +1,6 @@
+## 3.1.0-beta.7 - TEST COPY ONLY
+Adds shared PWA_Change_Log for successful queued field edits and associated resolution data. Matching logged remote values show logged time/agent/device, not proof of latest edit. Audit append is separate from value upload and can fail or duplicate under simultaneous retries; not transactional. Transitive contact dependency guard improved. Shared mapping, broader grouped resolution, independent downloads and full retry integrity still outstanding. Not RC1. Test on workbook copy. Keep config.js; deploy app.js, index.html, sw.js, version.json together.
+
 ## 3.1.0-beta.6 - TEST COPY ONLY
 Independent uploads for identified unrelated contacts after a genuine conflict. Same-contact later operations and unidentified operations remain blocked. Other errors stop sync. Banner counts flagged conflicting operations. Resolution records archived locally in snapshots; not shared or exposed in history yet. Remote row timestamp shown separately from unknown field timestamp. No new field metadata sheet, newer-field highlighting or extended grouped resolution yet. Pull still waits for queue to drain. Keep config.js; deploy app.js, index.html, styles.css, sw.js, version.json together. Do not clear site data.
 
