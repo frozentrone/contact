@@ -292,3 +292,13 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 #phoneFallbackBadge{display:inline-block;color:#3b2300;background:#ffd27a;border:1px solid #a35a00;border-radius:6px;padding:2px 6px;font-weight:750;font-size:.75rem;line-height:1.3}
 
 .activityDateFields{display:grid;gap:.4rem}.activityDateFields input,.activityDateFields select{width:100%;min-width:0}.activityDateFields p{margin:.2rem 0}.activityDateActions{display:flex;gap:.5rem;flex-wrap:wrap}.activityDateSummary{margin:.4rem 0;width:100%;white-space:normal}.matchedActivity{margin:.25rem 0;color:inherit;font-size:.84rem;overflow-wrap:anywhere}.activityDateSummary[hidden],.matchedActivity[hidden],#customActivityDates[hidden]{display:none!important}
+
+/* RC4 menu disclosure sections. */
+#menuDialog .menuGroup{border:1px solid #34465e;border-radius:12px;margin:8px 0;min-width:0}
+#menuDialog .menuGroup>summary{cursor:pointer;font-weight:700;padding:12px;min-height:44px;box-sizing:border-box}
+#menuDialog .menuGroup>summary:focus-visible{outline:2px solid #7bd8f0;outline-offset:-3px;border-radius:10px}
+#menuDialog .menuGroupBody{padding:0 10px 10px;overflow-wrap:anywhere}
+#menuDialog .menuGroupBody>section{margin:0;padding:9px 0}
+#menuDialog .menuGroupBody>section+section{border-top:1px solid #34465e}
+#menuDialog .menuGroupBody h3{margin:0 0 8px}
+#menuDialog .menuGroupBody .inline{flex-wrap:wrap}

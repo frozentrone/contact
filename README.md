@@ -1,3 +1,6 @@
+## RC4 - menu reorganisation
+Menu > Google Sheets groups Workbook & worksheet, Sync & local copy, and Connection. App maintenance is separate. Google Sheets starts expanded; other groups are collapsible. No sync, filter or storage logic changes. Deploy app.js, index.html, styles.css, sw.js and version.json together; retain config.js and site data. Keep RC3 as rollback. Check the version and open the menu after updating.
+
 ## RC3 - test worksheet only
 Activity date is under the Leads filter. Matches contact cards using the existing activity cache, in device local time. Date range intersects other filters. Each card shows the latest matching event. No log or sync format changes. Deploy app.js, index.html, styles.css, sw.js and version.json together. Retain config.js and site data. Keep RC2 as rollback.
 
