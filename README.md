@@ -1,3 +1,8 @@
+## RC5 - filtered navigation after background sync
+Keep the current card on screen when the refreshed queue excludes it. Next and Previous resume at the nearest surviving neighbour in the prior queue order, or wrap at the boundary. Leaving the last excluded card shows No matching contacts, without clearing filters. Existing remark-save guards remain in place; Next pending, search selection and Go to also stay on the card when saving fails. Background downloads still defer while a remark is unsaved.
+
+Deploy app.js, index.html, styles.css, sw.js and version.json together. Keep deployed config.js and site data. Keep RC4 for rollback. On a test worksheet, use Not contacted, change the open contact on a second device, wait for background refresh, then tap Next. Also check empty results, offline reopening and Android Back in installed Samsung Internet.
+
 ## RC4 - menu reorganisation
 Menu > Google Sheets groups Workbook & worksheet, Sync & local copy, and Connection. App maintenance is separate. Google Sheets starts expanded; other groups are collapsible. No sync, filter or storage logic changes. Deploy app.js, index.html, styles.css, sw.js and version.json together; retain config.js and site data. Keep RC3 as rollback. Check the version and open the menu after updating.
 

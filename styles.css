@@ -302,3 +302,5 @@ dialog .appStickyDialogHead .appDialogClose{flex:0 0 auto;width:44px;height:44px
 #menuDialog .menuGroupBody>section+section{border-top:1px solid #34465e}
 #menuDialog .menuGroupBody h3{margin:0 0 8px}
 #menuDialog .menuGroupBody .inline{flex-wrap:wrap}
+
+.worksheetPosition #positionBtn #counter{white-space:normal;overflow-wrap:anywhere}
