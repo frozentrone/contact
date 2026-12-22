@@ -1,3 +1,6 @@
+## RC6 - keep the open card after saving
+Call outcome and lead status saves retain the open card and its navigation anchor when a filtered refresh excludes it. Message status saves do the same in the two No answer message filters. Next/Previous resume through the matching cards; existing frozen queues and sync/write logic are unchanged. Deploy app.js, index.html, sw.js and version.json together. Retain config.js and site data. Keep RC5 as rollback. Verify the installed version and repeat the Today / Dialler opened scenario on a test worksheet.
+
 ## RC5 - filtered navigation after background sync
 Keep the current card on screen when the refreshed queue excludes it. Next and Previous resume at the nearest surviving neighbour in the prior queue order, or wrap at the boundary. Leaving the last excluded card shows No matching contacts, without clearing filters. Existing remark-save guards remain in place; Next pending, search selection and Go to also stay on the card when saving fails. Background downloads still defer while a remark is unsaved.
 
